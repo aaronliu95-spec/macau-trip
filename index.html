@@ -1,1207 +1,295 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>澳門 5 天 4 夜自由行 (2/1–2/5) • 澳葡風旅遊手冊</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Noto Sans TC + Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            azulejo: '#1B4965',      // 葡式青花瓷藍
-            azulejoLight: '#2C5E8A', // 淺青花藍
-            terracotta: '#D9822B',   // 赤陶橘 / 蛋撻金
-            gold: '#E9B44C',         // 葡式暖金
-            porcelain: '#FAF6F0',    // 暖米白瓷底
-            cream: '#FFFDF9',        // 卡片亮白
-            sage: '#4F7965',         // 鼠尾草綠（完成狀態）
-            ink: '#243038',          // 深岩墨文字
-          },
-          fontFamily: {
-            sans: ['"Noto Sans TC"', '"Inter"', 'sans-serif'],
-          }
-        }
-      }
-    }
-  </script>
-  <style>
-    body {
-      background-color: #FAF6F0;
-      color: #243038;
-      -webkit-tap-highlight-color: transparent;
-      overscroll-behavior-y: none;
-    }
-
-    /* 澳葡風青花瓷幾何花磚飾邊 */
-    .azulejo-border {
-      height: 10px;
-      width: 100%;
-      background-color: #1B4965;
-      background-image:
-        linear-gradient(135deg, rgba(255,255,255,0.22) 25%, transparent 25%),
-        linear-gradient(225deg, rgba(255,255,255,0.22) 25%, transparent 25%),
-        linear-gradient(45deg, rgba(233,180,76,0.52) 25%, transparent 25%),
-        linear-gradient(315deg, rgba(255,255,255,0.16) 25%, #1B4965 25%);
-      background-position: 10px 0, 10px 0, 0 0, 0 0;
-      background-size: 20px 20px;
-      background-repeat: repeat-x;
-    }
-
-    .azulejo-divider {
-      height: 2px;
-      background: repeating-linear-gradient(
-        90deg,
-        #1B4965 0px,
-        #1B4965 8px,
-        #FAF6F0 8px,
-        #FAF6F0 12px,
-        #D9822B 12px,
-        #D9822B 16px,
-        #FAF6F0 16px,
-        #FAF6F0 20px
-      );
-      opacity: 0.4;
-    }
-
-    /* 隱藏橫向捲軸但保留滑動 */
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-    /* 手機安全區域 */
-    .pb-safe { padding-bottom: calc(5.2rem + env(safe-area-inset-bottom)); }
-    .bottom-nav-safe { padding-bottom: env(safe-area-inset-bottom); }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>澳門旅遊手冊｜菲菲版 2/1–2/5</title>
+<meta name="description" content="澳門 5 天 4 夜自由行手冊：行程、清單、匯率換算、記帳、交通。菲菲製作。">
+<style>
+:root{--blue:#1B4965;--blue2:#2C5E8A;--gold:#D9822B;--gold2:#E9B44C;--bg:#FAF6F0;--card:#FFFDF9;--ink:#243038;--muted:#6B7A85;--sage:#4F7965;--line:rgba(27,73,101,.14)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{position:sticky;top:0;z-index:30;background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;box-shadow:0 2px 12px rgba(27,73,101,.25)}
+.hwrap{max-width:560px;margin:0 auto;padding:14px 16px 10px}
+h1{margin:0;font-size:19px;letter-spacing:.5px}
+.sub{font-size:12px;color:#CDE3F2;margin-top:3px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sub button{background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:999px;padding:3px 10px;font-size:12px;cursor:pointer}
+.tiles{height:10px;background:repeating-linear-gradient(45deg,var(--blue) 0 10px,#fff3 10px 12px,var(--gold2) 12px 14px,var(--blue) 14px 24px)}
+main{max-width:560px;margin:0 auto;padding:16px 14px 110px}
+.panel{display:none}.panel.on{display:block}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.day{flex:0 0 auto;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:8px 14px;text-align:center;cursor:pointer}
+.day b{display:block;font-size:15px}.day span{font-size:11px;color:var(--muted)}
+.day.on{background:var(--blue);color:#fff;border-color:var(--blue)}.day.on span{color:#CDE3F2}
+.theme{font-size:13px;font-weight:700;color:var(--blue2);margin:8px 2px 12px}
+.banner{background:linear-gradient(90deg,var(--gold),#B96A1B);color:#fff;border-radius:16px;padding:12px 14px;font-size:13px;font-weight:700;margin-bottom:12px;line-height:1.5}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 1px 4px rgba(27,73,101,.06)}
+.row{display:flex;gap:12px}
+.check{flex:0 0 auto;width:26px;height:26px;border-radius:50%;border:2px solid rgba(27,73,101,.4);background:#fff;color:transparent;cursor:pointer;font-size:14px;line-height:1;margin-top:2px}
+.check.done{background:var(--sage);border-color:var(--sage);color:#fff}
+.body{flex:1;min-width:0}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:5px}
+.tag{font-size:11px;font-weight:700;border-radius:8px;padding:2px 8px;background:rgba(27,73,101,.09);color:var(--blue)}
+.tag.time{background:rgba(217,130,43,.14);color:#B96A1B}
+.tag.hk{background:#FDEBC8;color:#8A5A12}
+h3{margin:0 0 4px;font-size:16px;line-height:1.45}
+.done h3{text-decoration:line-through;color:var(--muted)}
+.note{font-size:12.5px;color:var(--muted);line-height:1.6;margin:0}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.acts a,.acts button{font-size:12px;font-weight:700;text-decoration:none;border-radius:10px;padding:6px 10px;border:1px solid var(--line);background:#FBF7EF;color:var(--blue);cursor:pointer}
+.acts .swap{background:var(--gold);color:#fff;border-color:var(--gold)}
+.search{width:100%;border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-size:14px;background:var(--card);margin-bottom:10px}
+.filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.f{flex:0 0 auto;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:700;cursor:pointer}
+.f.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.total{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;border-radius:20px;padding:18px;margin-bottom:14px}
+.total .big{font-size:30px;font-weight:800;letter-spacing:.5px}
+.total .small{color:var(--gold2);font-size:13px;margin-top:2px}
+.total .grid{display:flex;justify-content:space-between;gap:10px}
+.per{background:rgba(255,255,255,.15);border-radius:14px;padding:10px 14px;text-align:right}
+.per b{font-size:16px}
+.exp{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.exp .amt{text-align:right;font-weight:800;white-space:nowrap}
+.exp .amt span{display:block;font-size:11px;color:var(--muted);font-weight:400}
+.del{border:0;background:none;color:#C4CDD3;font-size:16px;cursor:pointer;padding:4px}
+.conv label{display:flex;align-items:center;gap:10px;background:#FBF7EF;border:2px solid transparent;border-radius:16px;padding:12px;margin-bottom:10px;cursor:pointer}
+.conv label.on{border-color:var(--blue)}
+.conv .cur{width:64px;font-size:12px;font-weight:800;color:var(--blue)}
+.conv .cur span{display:block;font-weight:400;color:var(--muted)}
+.conv input{flex:1;min-width:0;border:0;background:transparent;text-align:right;font-size:22px;font-weight:800;color:var(--ink);outline:none}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.quick button,.pad button{border:0;background:#FBF7EF;border-radius:14px;padding:12px 0;font-weight:800;font-size:15px;cursor:pointer;color:var(--blue)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pad button{font-size:18px;padding:14px 0;color:var(--ink)}
+.primary{width:100%;border:0;background:var(--gold);color:#fff;font-weight:800;font-size:15px;border-radius:16px;padding:14px;cursor:pointer;margin-top:12px}
+.ghost{width:100%;border:1px solid var(--line);background:var(--card);color:var(--blue);font-weight:700;border-radius:16px;padding:12px;cursor:pointer;margin-top:10px}
+form.add{display:grid;gap:8px}
+form.add input,form.add select{border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:14px;background:#FBF7EF;width:100%}
+form.add .cols{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,253,249,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav .wrap{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+nav button{border:0;background:none;padding:10px 0 8px;font-size:11px;font-weight:700;color:#9AA7B0;cursor:pointer}
+nav button .ic{display:block;font-size:19px;margin-bottom:2px}
+nav button.on{color:var(--blue)}
+#toast{position:fixed;top:76px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 18px;border-radius:999px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s;z-index:50;max-width:90vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.empty{text-align:center;color:var(--muted);font-size:13px;padding:28px 0}
+.foot{text-align:center;color:var(--muted);font-size:11.5px;margin-top:22px;line-height:1.7}
+.switch{display:flex;justify-content:space-between;align-items:center;background:#FBF7EF;border-radius:14px;padding:12px 14px;font-size:13px;font-weight:600;margin-bottom:12px}
+</style>
 </head>
-<body class="font-sans antialiased min-h-screen flex flex-col">
-
-  <!-- Toast 通知訊息（絕不使用 alert） -->
-  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-ink text-white px-4 py-2.5 rounded-full text-sm font-medium shadow-lg transition-all duration-300 opacity-0 pointer-events-none max-w-[90vw] truncate">
-    已儲存
+<body>
+<header>
+  <div class="hwrap">
+    <h1>🇲🇴 澳門旅遊手冊 <span style="color:var(--gold2)">菲菲版</span></h1>
+    <div class="sub"><span>2/1–2/5・5 天 4 夜・4 人同行・單人全付</span>
+    <button id="rateBadge" onclick="fetchRates()" title="更新即時匯率">MOP 1 ≈ TWD 4.05 ↻</button></div>
   </div>
+  <div class="tiles"></div>
+</header>
+<main>
+  <section id="tab-itinerary" class="panel on">
+    <div class="days" id="days"></div>
+    <div class="theme" id="theme"></div>
+    <div class="banner" id="hkBanner" hidden>🇭🇰 香港東涌一日遊｜目標 18:00 前返回澳門，建議 16:30 就往口岸移動，預留通關排隊時間。</div>
+    <div id="itinList"></div>
+  </section>
 
-  <!-- 固定頂部列 (Header) -->
-  <header class="sticky top-0 z-30 bg-azulejo text-white shadow-md">
-    <div class="max-w-lg mx-auto px-4 pt-3 pb-2.5 flex items-center justify-between gap-2">
-      <div class="min-w-0">
-        <h1 class="text-base sm:text-lg font-bold tracking-wide flex items-center gap-1.5 truncate">
-          <span>🇲🇴</span> 澳門 5 天 4 夜自由行 (2/1–2/5)
-        </h1>
-        <div class="flex items-center gap-2 text-xs text-blue-100 mt-0.5">
-          <span>4 人同行 • 單人全付</span>
-          <span class="opacity-50">|</span>
-          <button onclick="fetchLiveRates()" class="flex items-center gap-1 hover:text-white underline decoration-dotted underline-offset-2" title="點擊更新即時匯率">
-            <span id="headerRateBadge">MOP 1 ≈ TWD 4.05</span>
-            <span id="rateSpinIcon">↻</span>
-          </button>
-        </div>
+  <section id="tab-places" class="panel">
+    <input class="search" id="placeSearch" type="search" placeholder="搜尋景點、美食、飯店、東涌 Outlet…" oninput="renderPlaces()">
+    <div class="filters" id="placeFilters"></div>
+    <div id="placesList"></div>
+  </section>
+
+  <section id="tab-converter" class="panel">
+    <div class="card conv">
+      <h3>MOP／HKD／TWD 換算</h3>
+      <p class="note" id="rateLabel" style="margin-bottom:12px">目前使用預設匯率，點右上徽章可抓即時匯率</p>
+      <div class="switch"><span>港幣／澳門幣 1:1 估算（店家常用）</span><input type="checkbox" id="peg" onchange="togglePeg()" style="width:20px;height:20px;accent-color:var(--blue)"></div>
+      <label id="wrap-MOP" onclick="setCur('MOP')"><span class="cur">🇲🇴 MOP<span>澳門幣</span></span><input id="in-MOP" type="number" inputmode="decimal" value="100" oninput="convert('MOP')"></label>
+      <label id="wrap-HKD" onclick="setCur('HKD')"><span class="cur">🇭🇰 HKD<span>港幣</span></span><input id="in-HKD" type="number" inputmode="decimal" oninput="convert('HKD')"></label>
+      <label id="wrap-TWD" onclick="setCur('TWD')"><span class="cur" style="color:#B96A1B">🇹🇼 TWD<span>台幣</span></span><input id="in-TWD" type="number" inputmode="decimal" oninput="convert('TWD')"></label>
+      <div class="quick">
+        <button onclick="addAmt(10)">+10</button><button onclick="addAmt(50)">+50</button>
+        <button onclick="addAmt(100)">+100</button><button onclick="addAmt(500)">+500</button>
       </div>
-      <button onclick="openSettingsModal()" class="p-2 shrink-0 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 transition" aria-label="設定">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
-          <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-        </svg>
-      </button>
+      <div class="pad" id="pad"></div>
+      <button class="primary" onclick="sendToExpense()">記帳這筆 →</button>
     </div>
-    <div class="azulejo-border"></div>
-  </header>
+  </section>
 
-  <!-- 主要內容區 -->
-  <main class="flex-1 w-full max-w-lg mx-auto px-4 pt-4 pb-safe">
-
-    <!-- ==================== TAB 1: 行程 ==================== -->
-    <section id="tab-itinerary" class="tab-panel space-y-3.5">
-      <!-- 橫向日期選擇 -->
-      <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1" id="daySelector"></div>
-
-      <!-- 每日主題標題 -->
-      <div id="daySummaryBar" class="flex items-center justify-between px-1 text-xs font-semibold text-azulejoLight"></div>
-
-      <!-- 2/2 香港東涌一日遊特別提醒橫幅 -->
-      <div id="hkBanner" class="hidden bg-gradient-to-r from-terracotta to-amber-600 text-white rounded-2xl p-3.5 shadow-sm flex items-start gap-2.5">
-        <span class="text-xl leading-none mt-0.5">🇭🇰</span>
-        <p class="font-bold text-xs sm:text-sm leading-snug">香港東涌一日遊｜目標 18:00 前返回澳門（建議 16:30 往口岸移動）</p>
-      </div>
-
-      <!-- 每日時間軸清單 -->
-      <div id="itineraryList" class="space-y-3"></div>
-
-      <!-- 浮動新增按鈕 -->
-      <button onclick="openItineraryModal()" class="fixed right-4 bottom-20 z-20 bg-terracotta hover:bg-amber-600 text-white font-bold px-4 py-3 rounded-full shadow-lg flex items-center gap-1.5 active:scale-95 transition">
-        <span class="text-lg leading-none">+</span> 新增行程
-      </button>
-    </section>
-
-    <!-- ==================== TAB 2: 清單 ==================== -->
-    <section id="tab-places" class="tab-panel hidden space-y-3">
-      <div class="relative">
-        <input id="placeSearch" type="text" oninput="renderPlaces()" placeholder="搜尋景點、美食、飯店或東涌 Outlet..."
-          class="w-full bg-cream border border-azulejo/20 rounded-2xl pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-azulejo/35 shadow-sm" />
-        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"></path>
-        </svg>
-      </div>
-      <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1" id="placeFilters"></div>
-      <div id="placesList" class="space-y-3"></div>
-
-      <button onclick="openPlaceModal()" class="fixed right-4 bottom-20 z-20 bg-azulejo hover:bg-azulejoLight text-white font-bold px-4 py-3 rounded-full shadow-lg flex items-center gap-1.5 active:scale-95 transition">
-        <span class="text-lg leading-none">+</span> 新增清單
-      </button>
-    </section>
-
-    <!-- ==================== TAB 3: 換算 ==================== -->
-    <section id="tab-converter" class="tab-panel hidden space-y-3">
-      <div class="bg-cream rounded-2xl p-4 shadow-sm border border-azulejo/15 space-y-3">
-        <div class="flex items-center justify-between gap-2">
-          <div>
-            <h2 class="font-bold text-azulejo text-sm">MOP / HKD / TWD 即時換算</h2>
-            <p id="rateUpdatedText" class="text-xs text-slate-500 mt-0.5">目前使用預設匯率</p>
-          </div>
-          <button onclick="fetchLiveRates()" class="text-xs bg-azulejo/10 text-azulejo font-semibold px-3 py-1.5 rounded-xl hover:bg-azulejo/20 active:scale-95 transition">
-            更新即時匯率
-          </button>
+  <section id="tab-expenses" class="panel">
+    <div class="total"><div class="grid">
+      <div><div style="font-size:12px;color:#CDE3F2">總花費（折合台幣・單人全付）</div>
+      <div class="big" id="totTwd">NT$0</div><div class="small" id="totMop">≈ MOP 0</div></div>
+      <div class="per"><div style="font-size:11px;color:#CDE3F2">平均每人 ÷4</div><b id="perTwd">NT$0</b><div class="small" id="perMop">≈ MOP 0</div></div>
+    </div></div>
+    <div class="filters" id="expFilters"></div>
+    <div id="expList"></div>
+    <div class="card"><h3 style="margin-bottom:10px">新增消費</h3>
+      <form class="add" onsubmit="return addExpense(event)">
+        <div class="cols">
+          <select id="exDate"><option value="2027-02-01">2/1</option><option value="2027-02-02">2/2</option><option value="2027-02-03">2/3</option><option value="2027-02-04">2/4</option><option value="2027-02-05">2/5</option></select>
+          <select id="exCat"><option>交通</option><option>住宿</option><option>餐飲</option><option>門票</option><option>購物</option><option>其他</option></select>
         </div>
-
-        <label class="flex items-center justify-between bg-porcelain rounded-xl px-3 py-2 cursor-pointer">
-          <span class="text-xs font-medium text-ink">港幣 / 澳門幣 1:1 估算（店家常用）</span>
-          <input id="pegOneToOne" type="checkbox" onchange="togglePegOneToOne()" class="w-4 h-4 accent-azulejo rounded" />
-        </label>
-
-        <div class="azulejo-divider"></div>
-
-        <div class="space-y-2.5">
-          <div class="flex items-center gap-2 bg-porcelain rounded-xl p-2.5 border-2 transition cursor-pointer" id="wrap-MOP" onclick="setActiveCurrency('MOP')">
-            <span class="w-16 text-xs font-bold text-azulejo">🇲🇴 MOP<br><span class="font-normal text-slate-500">澳門幣</span></span>
-            <input id="input-MOP" type="number" inputmode="decimal" oninput="onCurrencyInput('MOP')" class="flex-1 bg-transparent text-right text-xl font-bold text-ink focus:outline-none" value="100" />
-          </div>
-          <div class="flex items-center gap-2 bg-porcelain rounded-xl p-2.5 border-2 transition cursor-pointer" id="wrap-HKD" onclick="setActiveCurrency('HKD')">
-            <span class="w-16 text-xs font-bold text-azulejo">🇭🇰 HKD<br><span class="font-normal text-slate-500">港幣</span></span>
-            <input id="input-HKD" type="number" inputmode="decimal" oninput="onCurrencyInput('HKD')" class="flex-1 bg-transparent text-right text-xl font-bold text-ink focus:outline-none" />
-          </div>
-          <div class="flex items-center gap-2 bg-porcelain rounded-xl p-2.5 border-2 transition cursor-pointer" id="wrap-TWD" onclick="setActiveCurrency('TWD')">
-            <span class="w-16 text-xs font-bold text-terracotta">🇹🇼 TWD<br><span class="font-normal text-slate-500">台幣</span></span>
-            <input id="input-TWD" type="number" inputmode="decimal" oninput="onCurrencyInput('TWD')" class="flex-1 bg-transparent text-right text-xl font-bold text-ink focus:outline-none" />
-          </div>
+        <input id="exItem" placeholder="項目名稱，例如：四人晚餐" required>
+        <div class="cols">
+          <input id="exAmount" type="number" inputmode="decimal" step="any" min="0" placeholder="金額" required>
+          <select id="exCur"><option>TWD</option><option>MOP</option><option>HKD</option></select>
         </div>
-      </div>
-
-      <div class="bg-cream rounded-2xl p-3.5 shadow-sm border border-azulejo/15 space-y-2.5">
-        <div class="grid grid-cols-4 gap-2">
-          <button onclick="addQuickAmount(10)" class="py-2 rounded-xl bg-porcelain text-azulejo font-bold text-sm hover:bg-azulejo/10 active:scale-95 transition">+10</button>
-          <button onclick="addQuickAmount(50)" class="py-2 rounded-xl bg-porcelain text-azulejo font-bold text-sm hover:bg-azulejo/10 active:scale-95 transition">+50</button>
-          <button onclick="addQuickAmount(100)" class="py-2 rounded-xl bg-porcelain text-azulejo font-bold text-sm hover:bg-azulejo/10 active:scale-95 transition">+100</button>
-          <button onclick="addQuickAmount(500)" class="py-2 rounded-xl bg-porcelain text-azulejo font-bold text-sm hover:bg-azulejo/10 active:scale-95 transition">+500</button>
-        </div>
-        <div class="grid grid-cols-3 gap-2">
-          <button onclick="pressKey('7')" class="py-3 rounded-xl bg-porcelain/80 font-bold text-lg active:bg-azulejo/15">7</button>
-          <button onclick="pressKey('8')" class="py-3 rounded-xl bg-porcelain/80 font-bold text-lg active:bg-azulejo/15">8</button>
-          <button onclick="pressKey('9')" class="py-3 rounded-xl bg-porcelain/80 font-bold text-lg active:bg-azulejo/15">9</button>
-          <button onclick="pressKey('4')" class="py-3 rounded-xl bg-porcelain/80 font-bold text-lg active:bg-azulejo/15">4</button>
-          <button onclick="pressKey('5')" class="py-3 rounded-xl bg-porcelain/80 font-bold text-lg active:bg-azulejo/15">5</button>
-          <button onclick="pressKey('6')" class="py-3 rounded-xl bg-porcelain/80 font-bold text-lg active:bg-azulejo/15">6</button>
-          <button onclick="pressKey('1')" class="py-3 rounded-xl bg-porcelain/80 font-bold text-lg active:bg-azulejo/15">1</button>
-          <button onclick="pressKey('2')" class="py-3 rounded-xl bg-porcelain/80 font-bold text-lg active:bg-azulejo/15">2</button>
-          <button onclick="pressKey('3')" class="py-3 rounded-xl bg-porcelain/80 font-bold text-lg active:bg-azulejo/15">3</button>
-          <button onclick="pressKey('C')" class="py-3 rounded-xl bg-red-50 text-red-700 font-bold text-base active:bg-red-100">清除</button>
-          <button onclick="pressKey('0')" class="py-3 rounded-xl bg-porcelain/80 font-bold text-lg active:bg-azulejo/15">0</button>
-          <button onclick="pressKey('.')" class="py-3 rounded-xl bg-porcelain/80 font-bold text-lg active:bg-azulejo/15">.</button>
-        </div>
-        <button onclick="sendToExpense()" class="w-full py-3 rounded-xl bg-terracotta hover:bg-amber-600 text-white font-bold text-sm shadow active:scale-[0.98] transition">
-          記帳這筆 →
-        </button>
-      </div>
-    </section>
-
-    <!-- ==================== TAB 4: 記帳 ==================== -->
-    <section id="tab-expenses" class="tab-panel hidden space-y-3">
-      <!-- 總花費統計卡（單人全付 • 4人參考） -->
-      <div class="bg-gradient-to-br from-azulejo to-azulejoLight text-white rounded-2xl p-4 shadow-md space-y-3">
-        <div class="flex items-start justify-between gap-2">
-          <div>
-            <p class="text-xs text-blue-100">總花費（折合台幣 • 單人全付）</p>
-            <p id="totalTwdText" class="text-2xl font-bold mt-0.5 tracking-tight">NT$0</p>
-            <p id="totalMopText" class="text-xs text-gold mt-0.5">≈ MOP 0</p>
-          </div>
-          <div class="text-right bg-white/15 rounded-xl px-3 py-2 shrink-0">
-            <p class="text-[11px] text-blue-100">平均每人 (÷4)</p>
-            <p id="perPersonTwdText" class="text-sm font-bold">NT$0</p>
-            <p id="perPersonMopText" class="text-[11px] text-gold">≈ MOP 0</p>
-          </div>
-        </div>
-        <div class="flex gap-2">
-          <button onclick="openExpenseModal()" class="flex-1 bg-terracotta hover:bg-amber-600 text-white text-xs font-bold py-2.5 rounded-xl active:scale-95 transition">
-            + 新增消費
-          </button>
-          <button onclick="exportExpensesCSV()" class="bg-white/15 hover:bg-white/25 text-white text-xs font-semibold px-3.5 py-2.5 rounded-xl active:scale-95 transition">
-            匯出 CSV
-          </button>
-        </div>
-      </div>
-
-      <!-- 分類篩選 -->
-      <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1" id="expenseFilters"></div>
-
-      <!-- 消費清單 -->
-      <div id="expensesList" class="space-y-2.5"></div>
-    </section>
-
-    <!-- ==================== TAB 5: 交通 ==================== -->
-    <section id="tab-transport" class="tab-panel hidden space-y-3">
-      <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1" id="transportFilters"></div>
-      <div id="transportList" class="space-y-3"></div>
-
-      <button onclick="openTransportModal()" class="fixed right-4 bottom-20 z-20 bg-azulejo hover:bg-azulejoLight text-white font-bold px-4 py-3 rounded-full shadow-lg flex items-center gap-1.5 active:scale-95 transition">
-        <span class="text-lg leading-none">+</span> 新增筆記
-      </button>
-    </section>
-
-  </main>
-
-  <!-- 固定底部導覽列 (5 分頁) -->
-  <nav class="fixed bottom-0 inset-x-0 z-30 bg-cream/95 backdrop-blur border-t border-azulejo/15 shadow-[0_-2px_10px_rgba(27,73,101,0.08)] bottom-nav-safe">
-    <div class="max-w-lg mx-auto grid grid-cols-5">
-      <button onclick="switchTab('itinerary')" data-tab="itinerary" class="nav-btn py-2 flex flex-col items-center gap-0.5 text-azulejo">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-        <span class="text-[11px] font-semibold">行程</span>
-      </button>
-      <button onclick="switchTab('places')" data-tab="places" class="nav-btn py-2 flex flex-col items-center gap-0.5 text-slate-400">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
-        <span class="text-[11px] font-semibold">清單</span>
-      </button>
-      <button onclick="switchTab('converter')" data-tab="converter" class="nav-btn py-2 flex flex-col items-center gap-0.5 text-slate-400">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
-        <span class="text-[11px] font-semibold">換算</span>
-      </button>
-      <button onclick="switchTab('expenses')" data-tab="expenses" class="nav-btn py-2 flex flex-col items-center gap-0.5 text-slate-400">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-        <span class="text-[11px] font-semibold">記帳</span>
-      </button>
-      <button onclick="switchTab('transport')" data-tab="transport" class="nav-btn py-2 flex flex-col items-center gap-0.5 text-slate-400">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 17h8M8 17a2 2 0 11-4 0 2 2 0 014 0zm8 0a2 2 0 104 0 2 2 0 00-4 0zM4 17V6a2 2 0 012-2h12a2 2 0 012 2v11M4 11h16"></path></svg>
-        <span class="text-[11px] font-semibold">交通</span>
-      </button>
+        <input id="exNote" placeholder="備註（選填）">
+        <button class="primary" style="margin-top:2px">儲存消費</button>
+      </form>
+      <button class="ghost" onclick="exportCSV()">匯出 CSV 記帳表</button>
     </div>
-  </nav>
+  </section>
 
-  <!-- ==================== 彈窗 Modals ==================== -->
+  <section id="tab-transport" class="panel">
+    <div class="filters" id="trFilters"></div>
+    <div id="trList"></div>
+  </section>
 
-  <!-- 設定 Modal -->
-  <div id="settingsModal" class="fixed inset-0 z-50 bg-black/50 hidden items-center justify-center p-4">
-    <div class="bg-cream w-full max-w-md rounded-2xl p-5 space-y-4 shadow-xl max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between">
-        <h3 class="font-bold text-lg text-azulejo">設定與資料備份</h3>
-        <button onclick="closeModal('settingsModal')" class="text-slate-400 hover:text-slate-600 text-2xl leading-none">×</button>
-      </div>
-      <div class="space-y-3">
-        <div>
-          <label class="text-xs font-semibold text-slate-600">預設 1 MOP 兌換 TWD 匯率</label>
-          <input id="settingMopToTwd" type="number" step="0.01" class="mt-1 w-full bg-porcelain border border-azulejo/20 rounded-xl px-3 py-2 text-sm" />
-        </div>
-        <div>
-          <label class="text-xs font-semibold text-slate-600">預設 1 HKD 兌換 TWD 匯率</label>
-          <input id="settingHkdToTwd" type="number" step="0.01" class="mt-1 w-full bg-porcelain border border-azulejo/20 rounded-xl px-3 py-2 text-sm" />
-        </div>
-        <button onclick="saveSettings()" class="w-full py-2.5 bg-azulejo text-white font-bold rounded-xl text-sm">儲存匯率設定</button>
-      </div>
-      <div class="azulejo-divider"></div>
-      <div class="space-y-2">
-        <p class="text-xs font-semibold text-slate-600">JSON 備份 / 還原</p>
-        <div class="grid grid-cols-2 gap-2">
-          <button onclick="exportJSON()" class="py-2 rounded-xl bg-porcelain border border-azulejo/20 text-azulejo text-xs font-bold">匯出 JSON 備份</button>
-          <label class="py-2 rounded-xl bg-porcelain border border-azulejo/20 text-azulejo text-xs font-bold text-center cursor-pointer">
-            匯入 JSON
-            <input type="file" accept=".json" onchange="importJSON(event)" class="hidden" />
-          </label>
-        </div>
-        <button onclick="resetDefaultData()" class="w-full py-2 rounded-xl bg-red-50 text-red-700 text-xs font-semibold">重置回預設旅遊資料</button>
-      </div>
-    </div>
-  </div>
+  <p class="foot">菲菲製作・勾選與記帳存在這支手機的瀏覽器裡<br>行程資料為出發前規劃，實際班次與營業時間以現場為準</p>
+</main>
 
-  <!-- 新增行程 Modal -->
-  <div id="itineraryModal" class="fixed inset-0 z-50 bg-black/50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-cream w-full max-w-md rounded-t-3xl sm:rounded-2xl p-5 space-y-3 shadow-xl">
-      <div class="flex items-center justify-between">
-        <h3 class="font-bold text-lg text-azulejo">新增行程</h3>
-        <button onclick="closeModal('itineraryModal')" class="text-slate-400 text-2xl leading-none">×</button>
-      </div>
-      <div class="grid grid-cols-2 gap-2.5">
-        <div>
-          <label class="text-xs font-semibold text-slate-600">日期</label>
-          <select id="itDay" class="mt-1 w-full bg-porcelain border border-azulejo/20 rounded-xl px-3 py-2 text-sm">
-            <option value="2027-02-01">2/1 (一)</option>
-            <option value="2027-02-02">2/2 (二・港)</option>
-            <option value="2027-02-03">2/3 (三)</option>
-            <option value="2027-02-04">2/4 (四)</option>
-            <option value="2027-02-05">2/5 (五)</option>
-          </select>
-        </div>
-        <div>
-          <label class="text-xs font-semibold text-slate-600">時間</label>
-          <input id="itTime" type="time" value="10:00" class="mt-1 w-full bg-porcelain border border-azulejo/20 rounded-xl px-3 py-2 text-sm" />
-        </div>
-      </div>
-      <div>
-        <label class="text-xs font-semibold text-slate-600">標題</label>
-        <input id="itTitle" type="text" placeholder="例如：官也街伴手禮採買" class="mt-1 w-full bg-porcelain border border-azulejo/20 rounded-xl px-3 py-2 text-sm" />
-      </div>
-      <div class="grid grid-cols-2 gap-2.5">
-        <div>
-          <label class="text-xs font-semibold text-slate-600">分類</label>
-          <select id="itCat" class="mt-1 w-full bg-porcelain border border-azulejo/20 rounded-xl px-3 py-2 text-sm">
-            <option>景點</option><option>美食</option><option>交通</option><option>住宿</option><option>表演</option><option>購物</option>
-          </select>
-        </div>
-        <div>
-          <label class="text-xs font-semibold text-slate-600">地點關鍵字</label>
-          <input id="itLoc" type="text" placeholder="供地圖導航用" class="mt-1 w-full bg-porcelain border border-azulejo/20 rounded-xl px-3 py-2 text-sm" />
-        </div>
-      </div>
-      <div>
-        <label class="text-xs font-semibold text-slate-600">交通／備註</label>
-        <input id="itNote" type="text" placeholder="選填" class="mt-1 w-full bg-porcelain border border-azulejo/20 rounded-xl px-3 py-2 text-sm" />
-      </div>
-      <button onclick="saveItineraryItem()" class="w-full py-3 bg-terracotta text-white font-bold rounded-xl text-sm shadow">加入行程表</button>
-    </div>
-  </div>
+<nav><div class="wrap" id="nav"></div></nav>
+<div id="toast"></div>
 
-  <!-- 新增清單 Modal -->
-  <div id="placeModal" class="fixed inset-0 z-50 bg-black/50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-cream w-full max-w-md rounded-t-3xl sm:rounded-2xl p-5 space-y-3 shadow-xl">
-      <div class="flex items-center justify-between">
-        <h3 class="font-bold text-lg text-azulejo">新增景點 / 美食</h3>
-        <button onclick="closeModal('placeModal')" class="text-slate-400 text-2xl leading-none">×</button>
-      </div>
-      <div>
-        <label class="text-xs font-semibold text-slate-600">名稱</label>
-        <input id="plName" type="text" placeholder="例如：世記咖啡" class="mt-1 w-full bg-porcelain border border-azulejo/20 rounded-xl px-3 py-2 text-sm" />
-      </div>
-      <div class="grid grid-cols-2 gap-2.5">
-        <div>
-          <label class="text-xs font-semibold text-slate-600">類型</label>
-          <select id="plType" class="mt-1 w-full bg-porcelain border border-azulejo/20 rounded-xl px-3 py-2 text-sm">
-            <option>景點</option><option>美食</option>
-          </select>
-        </div>
-        <div>
-          <label class="text-xs font-semibold text-slate-600">區域</label>
-          <select id="plArea" class="mt-1 w-full bg-porcelain border border-azulejo/20 rounded-xl px-3 py-2 text-sm">
-            <option>澳門半島</option><option>路氹城</option><option>香港東涌</option>
-          </select>
-        </div>
-      </div>
-      <div>
-        <label class="text-xs font-semibold text-slate-600">備註／營業時間</label>
-        <input id="plNote" type="text" placeholder="選填" class="mt-1 w-full bg-porcelain border border-azulejo/20 rounded-xl px-3 py-2 text-sm" />
-      </div>
-      <button onclick="savePlaceItem()" class="w-full py-3 bg-azulejo text-white font-bold rounded-xl text-sm shadow">新增至清單</button>
-    </div>
-  </div>
+<script>
+const DATA = {"itinerary": [{"date": "2027-02-01", "time": "09:20", "title": "TPE→MFM 航班（長榮／澳航營運，11:05 抵達）", "category": "交通", "location": "澳門國際機場", "note": "直飛 1 小時 45 分鐘，請留意報到櫃檯（澳門航空營運）"}, {"date": "2027-02-01", "time": "11:45", "title": "澳門十六浦索菲特大酒店 寄放行李", "category": "住宿", "location": "澳門十六浦索菲特大酒店", "note": "2/1–2/3 入住（市景高級房兩床×2，含稅 NT$10,813）"}, {"date": "2027-02-01", "time": "12:30", "title": "帝王點心（午餐）", "category": "美食", "location": "帝王點心 澳門", "note": "澳門半島區港式點心"}, {"date": "2027-02-01", "time": "14:00", "title": "大三巴牌坊（順遊議事亭前地）", "category": "景點", "location": "大三巴牌坊 澳門", "note": "葡式碎石街道散步拍照"}, {"date": "2027-02-01", "time": "15:30", "title": "Ho's Cafe 何老師窗台咖啡（下午茶休息）", "category": "美食", "location": "Ho's Cafe 何老師窗台咖啡 澳門", "note": "下午茶歇腳拍照"}, {"date": "2027-02-01", "time": "17:00", "title": "回十六浦 Check-in 休息", "category": "住宿", "location": "澳門十六浦索菲特大酒店", "note": "進房放空稍作休息"}, {"date": "2027-02-01", "time": "19:00", "title": "贏到粥（晚餐，建議提前訂位）", "category": "美食", "location": "贏到粥 澳門", "note": "卜卜蜆鍋人氣名店，吃飽可散步回飯店"}, {"date": "2027-02-02", "time": "08:00", "title": "出發前往港珠澳大橋澳門邊檢大樓", "category": "交通", "location": "港珠澳大橋澳門邊檢大樓", "note": "搭金巴至香港口岸，轉 B6 巴士直達東涌"}, {"date": "2027-02-02", "time": "09:30", "title": "東薈城名店倉（Citygate Outlets）逛街", "category": "景點", "location": "東薈城名店倉 香港東涌", "note": "營業時間 10:00–22:00，港鐵東涌站旁"}, {"date": "2027-02-02", "time": "12:30", "title": "午餐推薦（台灣無分店、人均 HK$200 內）", "category": "美食", "location": "東薈城名店倉 香港東涌", "note": "老祖食堂（7F）／羅麥記（5F）／錦麗 Phở Lệ（7F）／QUE（2F）／俺流鹽拉麵（3F）／Banchan and Cook（3F）"}, {"date": "2027-02-02", "time": "15:00", "title": "下午茶推薦：Bakehouse／Cupping Room", "category": "美食", "location": "Bakehouse 東薈城名店倉", "note": "Bakehouse 酸種蛋撻（GF）／Cupping Room Coffee（2F）"}, {"date": "2027-02-02", "time": "16:30", "title": "搭 B6 巴士回香港口岸，轉金巴返澳", "category": "交通", "location": "港珠澳大橋香港口岸", "note": "預留通關與排隊時間"}, {"date": "2027-02-02", "time": "18:00", "title": "目標返抵澳門口岸，回十六浦休息", "category": "住宿", "location": "澳門十六浦索菲特大酒店", "note": "晚餐於飯店周邊輕鬆吃，不趕行程"}, {"date": "2027-02-03", "time": "09:30", "title": "利軒冰室（早午餐）", "category": "美食", "location": "利軒冰室 澳門", "note": "半島經典冰室"}, {"date": "2027-02-03", "time": "11:00", "title": "1601 婆仔屋（退房寄放行李後散步拍照）", "category": "景點", "location": "1601 婆仔屋 澳門", "note": "澳葡風老建築文青景點"}, {"date": "2027-02-03", "time": "13:00", "title": "回十六浦取行李，前往澳門巴黎人酒店 Check-in", "category": "住宿", "location": "澳門巴黎人酒店", "note": "2/3–2/5 入住（豪華大床房×2，已勾選連通／相鄰房，附免費接駁）"}, {"date": "2027-02-03", "time": "15:30", "title": "澳門上葡京酒店（逛建築花園拍照）", "category": "景點", "location": "澳門上葡京酒店", "note": "從巴黎人搭車過去很近"}, {"date": "2027-02-03", "time": "18:30", "title": "路氹城周邊晚餐", "category": "美食", "location": "澳門巴黎人酒店", "note": "巴黎人／倫敦人內餐廳輕鬆吃"}, {"date": "2027-02-03", "time": "20:00", "title": "巴黎鐵塔夜景散步", "category": "景點", "location": "澳門巴黎人巴黎鐵塔", "note": "飯店門口拍照超方便"}, {"date": "2027-02-04", "time": "10:30", "title": "teamLab 澳門（威尼斯人金光會展）", "category": "景點", "location": "teamLab 超自然空間 澳門", "note": "從巴黎人走室內連通廊道即可抵達"}, {"date": "2027-02-04", "time": "13:00", "title": "威尼斯人午餐＋安德魯蛋撻", "category": "美食", "location": "安德魯餅店 威尼斯人", "note": "室內逛街不怕熱"}, {"date": "2027-02-04", "time": "15:00", "title": "回巴黎人午睡／休息", "category": "住宿", "location": "澳門巴黎人酒店", "note": "看秀前養精蓄銳"}, {"date": "2027-02-04", "time": "18:00", "title": "新濠天地周邊晚餐", "category": "美食", "location": "新濠天地 澳門", "note": "步行即達水舞間劇場"}, {"date": "2027-02-04", "time": "20:00", "title": "《水舞間》觀賞（新濠天地）", "category": "表演", "location": "新濠天地 澳門", "note": "實際場次依購票為準；可一鍵與 2/3 對調", "isDancingWater": true}, {"date": "2027-02-05", "time": "09:30", "title": "巴黎人早餐／採買伴手禮", "category": "購物", "location": "澳門巴黎人酒店", "note": "最後採購手信"}, {"date": "2027-02-05", "time": "11:00", "title": "退房前往澳門國際機場", "category": "交通", "location": "澳門國際機場", "note": "路氹城車程約 10–15 分鐘，預留報到時間"}, {"date": "2027-02-05", "time": "13:15", "title": "MFM→TPE 長榮航班（14:55 抵達台北）", "category": "交通", "location": "澳門國際機場", "note": "直飛 1 小時 40 分鐘，平安返家"}], "places": [{"name": "贏到粥", "type": "美食", "area": "澳門半島", "note": "卜卜蜆鍋人氣名店，建議提前訂位", "mapQuery": "贏到粥 澳門"}, {"name": "澳門上葡京酒店", "type": "景點", "area": "路氹城", "note": "歐式建築花園超好拍", "mapQuery": "澳門上葡京酒店"}, {"name": "利軒冰室", "type": "美食", "area": "澳門半島", "note": "半島區人氣冰室早午餐", "mapQuery": "利軒冰室 澳門"}, {"name": "Ho's Cafe 何老師窗台咖啡", "type": "美食", "area": "澳門半島", "note": "特色窗台咖啡與下午茶", "mapQuery": "Ho's Cafe 何老師窗台咖啡 澳門"}, {"name": "大三巴牌坊", "type": "景點", "area": "澳門半島", "note": "順遊議事亭前地與周邊街道", "mapQuery": "大三巴牌坊 澳門"}, {"name": "1601 婆仔屋", "type": "景點", "area": "澳門半島", "note": "澳葡風老建築文青景點", "mapQuery": "1601 婆仔屋 澳門"}, {"name": "teamLab 澳門", "type": "景點", "area": "路氹城", "note": "位於威尼斯人金光會展，可走室內連通廊道", "mapQuery": "teamLab 超自然空間 澳門"}, {"name": "帝王點心", "type": "美食", "area": "澳門半島", "note": "半島區港式點心", "mapQuery": "帝王點心 澳門"}, {"name": "安德魯蛋撻", "type": "美食", "area": "路氹城", "note": "威尼斯人分店就近購買即可", "mapQuery": "安德魯餅店 威尼斯人"}, {"name": "澳門十六浦索菲特大酒店", "type": "景點", "area": "澳門半島", "note": "2/1–2/3 入住（2 晚 2 間房，NT$10,813，不可退款／不含早餐）", "mapQuery": "澳門十六浦索菲特大酒店"}, {"name": "澳門巴黎人酒店", "type": "景點", "area": "路氹城", "note": "2/3–2/5 入住（2 晚 2 間房，NT$15,318，已勾選連通／相鄰房，附免費接駁）", "mapQuery": "澳門巴黎人酒店"}, {"name": "東薈城名店倉 Citygate Outlets", "type": "景點", "area": "香港東涌", "note": "10:00–22:00｜港鐵東涌站旁大型 Outlet", "mapQuery": "東薈城名店倉 香港東涌"}, {"name": "老祖食堂", "type": "美食", "area": "香港東涌", "note": "7F 食代館／人均 HK$51–100／黯然銷魂飯（台灣無分店）", "mapQuery": "老祖食堂 東薈城名店倉"}, {"name": "羅麥記", "type": "美食", "area": "香港東涌", "note": "5F 510 號舖／人均 HK$51–100／懷舊港式茶餐廳（台灣無分店）", "mapQuery": "羅麥記 東薈城名店倉"}, {"name": "錦麗 Phở Lệ", "type": "美食", "area": "香港東涌", "note": "7F 703 號舖／人均 HK$51–100／越南牛骨粉（台灣無分店）", "mapQuery": "錦麗 東薈城名店倉"}, {"name": "QUE", "type": "美食", "area": "香港東涌", "note": "2F 284–285 號舖／人均 HK$101–200／日式西餐壽司塔可（台灣無分店）", "mapQuery": "QUE 東薈城名店倉"}, {"name": "俺流鹽拉麵", "type": "美食", "area": "香港東涌", "note": "3F 306 號舖／人均 HK$51–100／東京澀谷鹽味拉麵（台灣無分店）", "mapQuery": "俺流鹽拉麵 東薈城名店倉"}, {"name": "Banchan and Cook", "type": "美食", "area": "香港東涌", "note": "3F 334 號舖／人均 HK$101–200／創意韓食（台灣無分店）", "mapQuery": "Banchan and Cook 東薈城名店倉"}, {"name": "Bakehouse", "type": "美食", "area": "香港東涌", "note": "GF G19 號舖／人氣酸種蛋撻（台灣無分店）", "mapQuery": "Bakehouse 東薈城名店倉"}, {"name": "Cupping Room Coffee Roasters", "type": "美食", "area": "香港東涌", "note": "2F 263 號舖／香港本土精品咖啡（台灣無分店）", "mapQuery": "Cupping Room 東薈城名店倉"}], "expenses": [{"date": "2027-02-01", "category": "交通", "item": "來回機票（長榮×4 人）", "amount": 37236, "currency": "TWD", "note": "NT$9,309／人（去程由澳門航空營運）"}, {"date": "2027-02-01", "category": "住宿", "item": "澳門十六浦索菲特（2 晚 2 間房）", "amount": 10813, "currency": "TWD", "note": "2/1–2/3 含稅、不可退款、不含早餐"}, {"date": "2027-02-03", "category": "住宿", "item": "澳門巴黎人酒店（2 晚 2 間房）", "amount": 15318, "currency": "TWD", "note": "2/3–2/5 含稅、已勾選連通／相鄰房"}], "transport": [{"mode": "去香港", "title": "港珠澳大橋金巴 → B6 巴士直達東涌", "note": "從港珠澳大橋澳門邊檢大樓搭金巴至香港口岸，再轉 B6 巴士直達東涌／東薈城名店倉。提醒：2/2 目標 18:00 返澳，建議最晚 16:30 從東涌出發。", "mapQuery": "港珠澳大橋澳門邊檢大樓"}, {"mode": "去香港", "title": "東薈城名店倉（香港端目的地）", "note": "位於港鐵東涌站旁，B6 巴士總站下車即達，逛街吃飯非常方便。", "mapQuery": "東薈城名店倉 香港東涌"}, {"mode": "去香港", "title": "備案：外港客運碼頭（船班）", "note": "若改搭船前往香港上環，可由澳門半島外港客運碼頭出發（十六浦過去較近）。", "mapQuery": "外港客運碼頭 澳門"}, {"mode": "發財車", "title": "澳門巴黎人／倫敦人／威尼斯人／十六浦 免費接駁車", "note": "往返機場、碼頭、關閘與口岸非常省錢。部分酒店路線或班次可能需出示憑證，現場以飯店告示為準。", "mapQuery": "澳門巴黎人酒店"}, {"mode": "輕軌", "title": "路氹城室內連通廊道＆澳門輕軌", "note": "路氹城飯店間多有室內連通廊道（巴黎人 ↔ 威尼斯人 ↔ 倫敦人），短程步行吹冷氣最省力；跨區再搭輕軌氹仔線。", "mapQuery": "澳門輕軌 路氹西站"}, {"mode": "巴士", "title": "澳門公共巴士搭乘提醒", "note": "搭巴士建議備好零錢（不設找續）或使用澳門通、聚易用（MPay／支付寶等）支付。", "mapQuery": "澳門國際機場"}]};
+const DAYS=[
+ {date:"2027-02-01",label:"2/1",sub:"一・半島",theme:"Day 1｜澳門半島慢遊・抵澳寄放行李"},
+ {date:"2027-02-02",label:"2/2 港",sub:"二・東涌",theme:"Day 2｜香港東涌一日遊・Outlet 與美食"},
+ {date:"2027-02-03",label:"2/3",sub:"三・換宿",theme:"Day 3｜半島文青散步 → 路氹巴黎人"},
+ {date:"2027-02-04",label:"2/4",sub:"四・水舞間",theme:"Day 4｜路氹城・《水舞間》之夜"},
+ {date:"2027-02-05",label:"2/5",sub:"五・返台",theme:"Day 5｜悠閒退房・返抵台北"}];
+const KEY="macau-trip-feifei-v1";
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))||null}catch(e){S=null}
+if(!S)S={done:{},visited:{},expenses:null,dwDate:"2027-02-04",rates:{mopToTwd:4.05,hkdToTwd:4.17,mopPerHkd:1.03,peg:false,label:"預設匯率"}};
+if(!S.expenses)S.expenses=DATA.expenses.map((e,i)=>({...e,id:"seed"+i}));
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function toast(m){const t=$("toast");t.textContent=m;t.style.opacity=1;clearTimeout(t._h);t._h=setTimeout(()=>t.style.opacity=0,2200)}
+function copyText(t){const done=()=>toast("已複製："+t);
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(()=>fallback())}else fallback();
+ function fallback(){const ta=document.createElement("textarea");ta.value=t;ta.style.position="fixed";ta.style.opacity=0;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done()}catch(e){toast(t)}ta.remove()}}
+function mapActs(q,extra=""){const e=encodeURIComponent(q);
+ return `<div class="acts">${extra}<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${e}">Google 地圖</a><a target="_blank" rel="noopener" href="https://uri.amap.com/search?keyword=${e}">高德地圖</a><button onclick="copyText('${esc(q).replace(/'/g,"\\'")}')">複製</button></div>`}
 
-  <!-- 新增消費 Modal -->
-  <div id="expenseModal" class="fixed inset-0 z-50 bg-black/50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-cream w-full max-w-md rounded-t-3xl sm:rounded-2xl p-5 space-y-3 shadow-xl">
-      <div class="flex items-center justify-between">
-        <h3 class="font-bold text-lg text-azulejo">新增消費（單人全付）</h3>
-        <button onclick="closeModal('expenseModal')" class="text-slate-400 text-2xl leading-none">×</button>
-      </div>
-      <div class="grid grid-cols-2 gap-2.5">
-        <div>
-          <label class="text-xs font-semibold text-slate-600">日期</label>
-          <select id="exDate" class="mt-1 w-full bg-porcelain border border-azulejo/20 rounded-xl px-3 py-2 text-sm">
-            <option value="2027-02-01">2/1</option>
-            <option value="2027-02-02">2/2</option>
-            <option value="2027-02-03">2/3</option>
-            <option value="2027-02-04">2/4</option>
-            <option value="2027-02-05">2/5</option>
-          </select>
-        </div>
-        <div>
-          <label class="text-xs font-semibold text-slate-600">分類</label>
-          <select id="exCat" class="mt-1 w-full bg-porcelain border border-azulejo/20 rounded-xl px-3 py-2 text-sm">
-            <option>交通</option><option>住宿</option><option>餐飲</option><option>門票</option><option>購物</option><option>其他</option>
-          </select>
-        </div>
-      </div>
-      <div>
-        <label class="text-xs font-semibold text-slate-600">項目名稱</label>
-        <input id="exItem" type="text" placeholder="例如：四人晚餐" class="mt-1 w-full bg-porcelain border border-azulejo/20 rounded-xl px-3 py-2 text-sm" />
-      </div>
-      <div class="grid grid-cols-3 gap-2.5">
-        <div class="col-span-2">
-          <label class="text-xs font-semibold text-slate-600">金額</label>
-          <input id="exAmount" type="number" inputmode="decimal" placeholder="0" class="mt-1 w-full bg-porcelain border border-azulejo/20 rounded-xl px-3 py-2 text-sm" />
-        </div>
-        <div>
-          <label class="text-xs font-semibold text-slate-600">幣別</label>
-          <select id="exCurrency" class="mt-1 w-full bg-porcelain border border-azulejo/20 rounded-xl px-3 py-2 text-sm">
-            <option value="TWD">TWD</option><option value="MOP">MOP</option><option value="HKD">HKD</option>
-          </select>
-        </div>
-      </div>
-      <div>
-        <label class="text-xs font-semibold text-slate-600">備註</label>
-        <input id="exNote" type="text" placeholder="選填" class="mt-1 w-full bg-porcelain border border-azulejo/20 rounded-xl px-3 py-2 text-sm" />
-      </div>
-      <button onclick="saveExpenseItem()" class="w-full py-3 bg-terracotta text-white font-bold rounded-xl text-sm shadow">儲存消費</button>
-    </div>
-  </div>
+/* nav */
+const TABS=[["itinerary","🗓️","行程"],["places","📍","清單"],["converter","💱","換算"],["expenses","🧾","記帳"],["transport","🚌","交通"]];
+$("nav").innerHTML=TABS.map(([id,ic,n])=>`<button data-tab="${id}" onclick="switchTab('${id}')"><span class="ic">${ic}</span>${n}</button>`).join("");
+function switchTab(id){document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.id==="tab-"+id));
+ document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.tab===id));
+ window.scrollTo({top:0})}
 
-  <!-- 新增交通筆記 Modal -->
-  <div id="transportModal" class="fixed inset-0 z-50 bg-black/50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-cream w-full max-w-md rounded-t-3xl sm:rounded-2xl p-5 space-y-3 shadow-xl">
-      <div class="flex items-center justify-between">
-        <h3 class="font-bold text-lg text-azulejo">新增交通筆記</h3>
-        <button onclick="closeModal('transportModal')" class="text-slate-400 text-2xl leading-none">×</button>
-      </div>
-      <div>
-        <label class="text-xs font-semibold text-slate-600">交通類型</label>
-        <select id="trMode" class="mt-1 w-full bg-porcelain border border-azulejo/20 rounded-xl px-3 py-2 text-sm">
-          <option>去香港</option><option>發財車</option><option>巴士</option><option>輕軌</option>
-        </select>
-      </div>
-      <div>
-        <label class="text-xs font-semibold text-slate-600">路線／標題</label>
-        <input id="trTitle" type="text" placeholder="例如：26A 往路環" class="mt-1 w-full bg-porcelain border border-azulejo/20 rounded-xl px-3 py-2 text-sm" />
-      </div>
-      <div>
-        <label class="text-xs font-semibold text-slate-600">詳細備註</label>
-        <textarea id="trNote" rows="2" placeholder="班次、票價或上車位置" class="mt-1 w-full bg-porcelain border border-azulejo/20 rounded-xl px-3 py-2 text-sm"></textarea>
-      </div>
-      <div>
-        <label class="text-xs font-semibold text-slate-600">地圖搜尋關鍵字</label>
-        <input id="trMap" type="text" placeholder="選填：供導航用" class="mt-1 w-full bg-porcelain border border-azulejo/20 rounded-xl px-3 py-2 text-sm" />
-      </div>
-      <button onclick="saveTransportItem()" class="w-full py-3 bg-azulejo text-white font-bold rounded-xl text-sm shadow">儲存筆記</button>
-    </div>
-  </div>
+/* itinerary */
+let selDay="2027-02-01";
+function renderDays(){$("days").innerHTML=DAYS.map(d=>`<button class="day ${d.date===selDay?"on":""}" onclick="selDay='${d.date}';renderDays();renderItin()"><b>${d.label}</b><span>${d.sub}</span></button>`).join("");
+ $("theme").textContent=DAYS.find(d=>d.date===selDay).theme;
+ $("hkBanner").hidden=selDay!=="2027-02-02"}
+function itinItems(){return DATA.itinerary.map((it,i)=>({...it,idx:i,date:it.isDancingWater?S.dwDate:it.date}))
+ .filter(it=>it.date===selDay).sort((a,b)=>a.time.localeCompare(b.time))}
+function renderItin(){const items=itinItems();
+ $("itinList").innerHTML=items.length?items.map(it=>{const done=!!S.done[it.idx];
+  const swap=it.isDancingWater?`<button class="swap" onclick="swapDW()">⇄ 改至 ${S.dwDate==="2027-02-04"?"2/3":"2/4"}</button>`:"";
+  return `<div class="card ${done?"done":""}"><div class="row">
+   <button class="check ${done?"done":""}" onclick="S.done[${it.idx}]=!S.done[${it.idx}];save();renderItin()" aria-label="完成">✓</button>
+   <div class="body"><div class="meta"><span class="tag time">${it.time}</span><span class="tag">${esc(it.category)}</span></div>
+   <h3>${esc(it.title)}</h3><p class="note">${esc(it.note)}</p>${mapActs(it.location,swap)}</div></div></div>`}).join("")
+ :`<div class="empty">這一天還沒有安排行程</div>`}
+function swapDW(){S.dwDate=S.dwDate==="2027-02-04"?"2027-02-03":"2027-02-04";save();selDay=S.dwDate;renderDays();renderItin();
+ toast("《水舞間》已移至 "+S.dwDate.slice(5).replace("-","/"))}
 
-  <!-- 應用程式邏輯 -->
-  <script>
-    const STORAGE_KEY = 'macau_trip_v2';
+/* places */
+let placeFilter="全部";
+const PF=["全部","景點","美食","澳門半島","路氹城","香港東涌"];
+function renderPlaceFilters(){$("placeFilters").innerHTML=PF.map(f=>`<button class="f ${f===placeFilter?"on":""}" onclick="placeFilter='${f}';renderPlaceFilters();renderPlaces()">${f}</button>`).join("")}
+function renderPlaces(){const q=($("placeSearch").value||"").trim().toLowerCase();
+ const list=DATA.places.map((p,i)=>({...p,idx:i})).filter(p=>
+  (placeFilter==="全部"||p.type===placeFilter||p.area===placeFilter)&&
+  (!q||p.name.toLowerCase().includes(q)||p.note.toLowerCase().includes(q)||p.area.includes(q)));
+ $("placesList").innerHTML=list.length?list.map(p=>{const v=!!S.visited[p.idx];
+  return `<div class="card ${v?"done":""}"><div class="row">
+   <button class="check ${v?"done":""}" style="border-radius:9px" onclick="S.visited[${p.idx}]=!S.visited[${p.idx}];save();renderPlaces()" aria-label="去過">✓</button>
+   <div class="body"><div class="meta"><span class="tag">${esc(p.type)}</span><span class="tag ${p.area==="香港東涌"?"hk":""}">${esc(p.area)}</span></div>
+   <h3>${esc(p.name)}</h3><p class="note">${esc(p.note)}</p>${mapActs(p.mapQuery)}</div></div></div>`}).join("")
+ :`<div class="empty">找不到符合的清單項目</div>`}
 
-    const DAYS = [
-      { date: '2027-02-01', label: '2/1', sub: '一・半島', theme: 'Day 1｜澳門半島慢遊・抵澳寄放行李' },
-      { date: '2027-02-02', label: '2/2港', sub: '二・東涌', theme: 'Day 2｜香港東涌一日遊・Outlet 美食' },
-      { date: '2027-02-03', label: '2/3', sub: '三・換宿', theme: 'Day 3｜半島文青散步 → 路氹巴黎人' },
-      { date: '2027-02-04', label: '2/4', sub: '四・水舞間', theme: 'Day 4｜路氹城・《水舞間》之夜' },
-      { date: '2027-02-05', label: '2/5', sub: '五・返台', theme: 'Day 5｜悠閒退房・返抵台北' },
-    ];
+/* converter */
+let cur="MOP";
+$("pad").innerHTML=["7","8","9","4","5","6","1","2","3","C","0","."].map(k=>`<button onclick="pressKey('${k}')">${k==="C"?"清除":k}</button>`).join("");
+function setCur(c){cur=c;["MOP","HKD","TWD"].forEach(x=>$("wrap-"+x).classList.toggle("on",x===c))}
+function convert(src){const v=parseFloat($("in-"+src).value)||0;const r=S.rates;
+ const per=r.peg?1:r.mopPerHkd;let mop=v;
+ if(src==="HKD")mop=v*per; if(src==="TWD")mop=v/r.mopToTwd;
+ if(src!=="MOP")$("in-MOP").value=mop?+(mop.toFixed(2)):"";
+ if(src!=="HKD")$("in-HKD").value=mop?+((mop/per).toFixed(2)):"";
+ if(src!=="TWD")$("in-TWD").value=mop?+((mop*r.mopToTwd).toFixed(1)):""}
+function pressKey(k){const el=$("in-"+cur);
+ if(k==="C")el.value="";else if(k==="."&&el.value.includes("."))return;
+ else el.value=(el.value==="0"&&k!==".")?k:el.value+k;convert(cur)}
+function addAmt(n){const el=$("in-"+cur);el.value=(parseFloat(el.value)||0)+n;convert(cur)}
+function togglePeg(){S.rates.peg=$("peg").checked;save();convert(cur);renderExp()}
+function rateUI(){$("rateBadge").textContent=`MOP 1 ≈ TWD ${S.rates.mopToTwd.toFixed(2)} ↻`;
+ $("rateLabel").textContent="匯率來源："+S.rates.label;$("peg").checked=!!S.rates.peg}
+async function fetchRates(){toast("更新匯率中…");
+ try{const res=await fetch("https://open.er-api.com/v6/latest/MOP");const d=await res.json();
+  if(d&&d.rates&&d.rates.TWD&&d.rates.HKD){S.rates.mopToTwd=+d.rates.TWD.toFixed(3);
+   S.rates.hkdToTwd=+(d.rates.TWD/d.rates.HKD).toFixed(3);
+   S.rates.mopPerHkd=+(1/d.rates.HKD).toFixed(3);
+   const n=new Date();S.rates.label=`即時匯率 ${String(n.getHours()).padStart(2,"0")}:${String(n.getMinutes()).padStart(2,"0")}`;
+   save();rateUI();convert(cur);renderExp();toast("已更新即時匯率")}else throw 0}
+ catch(e){toast("抓不到即時匯率，保留目前設定")}}
+function sendToExpense(){switchTab("expenses");
+ $("exAmount").value=$("in-"+cur).value||"";$("exCur").value=cur;$("exDate").value=selDay;
+ $("exItem").focus()}
 
-    const DEFAULT_DATA = {
-      rates: {
-        mopToTwd: 4.05,
-        hkdToTwd: 4.17,
-        mopPerHkd: 1.03,
-        pegOneToOne: false,
-        updatedAt: '預設匯率'
-      },
-      itinerary: [
-        // Day 1 (2/1 一・澳門半島)
-        { id: 'd1-1', date: '2027-02-01', time: '09:20', title: 'TPE→MFM 航班 (長榮/澳航營運，11:05抵達)', category: '交通', location: '澳門國際機場', note: '直飛 1 小時 45 分鐘，請留意報到櫃檯（澳門航空營運）', done: false },
-        { id: 'd1-2', date: '2027-02-01', time: '11:45', title: '澳門十六浦索菲特大酒店 寄放行李', category: '住宿', location: '澳門十六浦索菲特大酒店', note: '2/1–2/3 入住（市景高級房兩床×2，含稅 NT$10,813）', done: false },
-        { id: 'd1-3', date: '2027-02-01', time: '12:30', title: '帝王點心 (午餐)', category: '美食', location: '帝王點心 澳門', note: '澳門半島區港式點心', done: false },
-        { id: 'd1-4', date: '2027-02-01', time: '14:00', title: '大三巴牌坊 (順遊議事亭前地)', category: '景點', location: '大三巴牌坊 澳門', note: '葡式碎石街道散步拍照', done: false },
-        { id: 'd1-5', date: '2027-02-01', time: '15:30', title: "Ho's Cafe 何老師窗台咖啡 (下午茶休息)", category: '美食', location: "Ho's Cafe 何老師窗台咖啡 澳門", note: '下午茶歇腳拍照', done: false },
-        { id: 'd1-6', date: '2027-02-01', time: '17:00', title: '回十六浦 Check-in 休息', category: '住宿', location: '澳門十六浦索菲特大酒店', note: '進房放空稍作休息', done: false },
-        { id: 'd1-7', date: '2027-02-01', time: '19:00', title: '贏到粥 (晚餐，建議提前訂位)', category: '美食', location: '贏到粥 澳門', note: '卜卜蜆鍋人氣名店，吃飽可散步回飯店', done: false },
+/* expenses */
+let expFilter="全部";
+const EF=["全部","交通","住宿","餐飲","門票","購物","其他"];
+function toTWD(a,c){const r=S.rates;if(c==="MOP")return a*r.mopToTwd;
+ if(c==="HKD")return a*(r.peg?r.mopToTwd:r.hkdToTwd);return a}
+function renderExpFilters(){$("expFilters").innerHTML=EF.map(f=>`<button class="f ${f===expFilter?"on":""}" onclick="expFilter='${f}';renderExpFilters();renderExp()">${f}</button>`).join("")}
+function renderExp(){const tot=S.expenses.reduce((s,e)=>s+toTWD(+e.amount,e.currency),0);
+ const mop=tot/S.rates.mopToTwd;
+ $("totTwd").textContent="NT$"+Math.round(tot).toLocaleString();
+ $("totMop").textContent="≈ MOP "+Math.round(mop).toLocaleString();
+ $("perTwd").textContent="NT$"+Math.round(tot/4).toLocaleString();
+ $("perMop").textContent="≈ MOP "+Math.round(mop/4).toLocaleString();
+ const list=S.expenses.filter(e=>expFilter==="全部"||e.category===expFilter);
+ $("expList").innerHTML=list.length?list.map(e=>`<div class="card exp"><div style="min-width:0">
+   <div class="meta"><span class="tag">${e.date.slice(5).replace("-","/")}</span><span class="tag time">${esc(e.category)}</span></div>
+   <h3 style="font-size:15px">${esc(e.item)}</h3>${e.note?`<p class="note">${esc(e.note)}</p>`:""}</div>
+   <div style="display:flex;align-items:center;gap:2px"><div class="amt">${e.currency==="TWD"?"NT$":e.currency+" "}${(+e.amount).toLocaleString()}
+   ${e.currency!=="TWD"?`<span>≈ NT$${Math.round(toTWD(+e.amount,e.currency)).toLocaleString()}</span>`:""}</div>
+   <button class="del" onclick="delExp('${e.id}')" aria-label="刪除">✕</button></div></div>`).join("")
+ :`<div class="empty">此分類尚無消費紀錄</div>`}
+function addExpense(ev){ev.preventDefault();
+ S.expenses.unshift({id:"e"+Date.now(),date:$("exDate").value,category:$("exCat").value,
+  item:$("exItem").value.trim(),amount:parseFloat($("exAmount").value),currency:$("exCur").value,note:$("exNote").value.trim()});
+ save();renderExp();ev.target.reset();$("exDate").value=selDay;toast("已儲存消費");return false}
+function delExp(id){S.expenses=S.expenses.filter(e=>e.id!==id);save();renderExp();toast("已刪除")}
+function exportCSV(){const rows=[["日期","分類","項目","金額","幣別","折合TWD","備註"],
+ ...S.expenses.map(e=>[e.date,e.category,e.item,e.amount,e.currency,Math.round(toTWD(+e.amount,e.currency)),e.note||""])];
+ const csv="\uFEFF"+rows.map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(",")).join("\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
+ a.download="macau-expenses.csv";a.click();URL.revokeObjectURL(a.href);toast("已匯出 CSV")}
 
-        // Day 2 (2/2 二・香港東涌一日遊)
-        { id: 'd2-1', date: '2027-02-02', time: '08:00', title: '出發前往港珠澳大橋澳門邊檢大樓', category: '交通', location: '港珠澳大橋澳門邊檢大樓', note: '搭金巴至香港口岸，轉 B6 巴士直達東涌', done: false },
-        { id: 'd2-2', date: '2027-02-02', time: '09:30', title: '東薈城名店倉 (Citygate Outlets) 逛街', category: '景點', location: '東薈城名店倉 香港東涌', note: '營業時間 10:00–22:00，港鐵東涌站旁', done: false },
-        { id: 'd2-3', date: '2027-02-02', time: '12:30', title: '午餐推薦（台灣無分店、人均HK$200內）', category: '美食', location: '東薈城名店倉 香港東涌', note: '老祖食堂(7F) / 羅麥記(5F) / 錦麗 Phở Lệ(7F) / QUE(2F) / 俺流鹽拉麵(3F) / Banchan and Cook(3F)', done: false },
-        { id: 'd2-4', date: '2027-02-02', time: '15:00', title: '下午茶推薦：Bakehouse / Cupping Room', category: '美食', location: 'Bakehouse 東薈城名店倉', note: 'Bakehouse 酸種蛋撻(GF) / Cupping Room Coffee(2F)', done: false },
-        { id: 'd2-5', date: '2027-02-02', time: '16:30', title: '搭 B6 巴士回香港口岸，轉金巴返澳', category: '交通', location: '港珠澳大橋香港口岸', note: '預留通關與排隊時間', done: false },
-        { id: 'd2-6', date: '2027-02-02', time: '18:00', title: '目標返抵澳門口岸，回十六浦休息', category: '住宿', location: '澳門十六浦索菲特大酒店', note: '晚餐於飯店周邊輕鬆吃，不趕行程', done: false },
+/* transport */
+let trFilter="全部";
+const TF=["全部","去香港","發財車","巴士","輕軌"];
+function renderTrFilters(){$("trFilters").innerHTML=TF.map(f=>`<button class="f ${f===trFilter?"on":""}" onclick="trFilter='${f}';renderTrFilters();renderTr()">${f}</button>`).join("")}
+function renderTr(){const list=DATA.transport.filter(t=>trFilter==="全部"||t.mode===trFilter);
+ $("trList").innerHTML=list.map(t=>`<div class="card">
+  <div class="meta"><span class="tag ${t.mode==="去香港"?"time":""}">${esc(t.mode)}</span></div>
+  <h3>${esc(t.title)}</h3><p class="note">${esc(t.note)}</p>${mapActs(t.mapQuery)}</div>`).join("")}
 
-        // Day 3 (2/3 三・半島文青→路氹)
-        { id: 'd3-1', date: '2027-02-03', time: '09:30', title: '利軒冰室 (早午餐)', category: '美食', location: '利軒冰室 澳門', note: '半島經典冰室', done: false },
-        { id: 'd3-2', date: '2027-02-03', time: '11:00', title: '1601 婆仔屋 (退房寄放行李後散步拍照)', category: '景點', location: '1601 婆仔屋 澳門', note: '澳葡風老建築文青景點', done: false },
-        { id: 'd3-3', date: '2027-02-03', time: '13:00', title: '回十六浦取行李，前往澳門巴黎人酒店 Check-in', category: '住宿', location: '澳門巴黎人酒店', note: '2/3–2/5 入住（豪華大床房×2，已勾選連通/相鄰房，附免費接駁）', done: false },
-        { id: 'd3-4', date: '2027-02-03', time: '15:30', title: '澳門上葡京酒店 (逛建築花園拍照)', category: '景點', location: '澳門上葡京酒店', note: '從巴黎人搭車過去很近', done: false },
-        { id: 'd3-5', date: '2027-02-03', time: '18:30', title: '路氹城周邊晚餐', category: '美食', location: '澳門巴黎人酒店', note: '巴黎人／倫敦人內餐廳輕鬆吃', done: false },
-        { id: 'd3-6', date: '2027-02-03', time: '20:00', title: '巴黎鐵塔夜景散步', category: '景點', location: '澳門巴黎人巴黎鐵塔', note: '飯店門口拍照超方便', done: false },
-
-        // Day 4 (2/4 四・路氹城・水舞間之夜)
-        { id: 'd4-1', date: '2027-02-04', time: '10:30', title: 'teamLab 澳門 (威尼斯人金光會展)', category: '景點', location: 'teamLab 超自然空間 澳門', note: '從巴黎人走室內連通廊道即可抵達', done: false },
-        { id: 'd4-2', date: '2027-02-04', time: '13:00', title: '威尼斯人午餐 + 安德魯蛋撻', category: '美食', location: '安德魯餅店 威尼斯人', note: '室內逛街不怕熱', done: false },
-        { id: 'd4-3', date: '2027-02-04', time: '15:00', title: '回巴黎人午睡/休息', category: '住宿', location: '澳門巴黎人酒店', note: '看秀前養精蓄銳', done: false },
-        { id: 'd4-4', date: '2027-02-04', time: '18:00', title: '新濠天地周邊晚餐', category: '美食', location: '新濠天地 澳門', note: '步行即達水舞間劇場', done: false },
-        { id: 'd4-5', date: '2027-02-04', time: '20:00', title: '《水舞間》觀賞 (新濠天地)', category: '表演', location: '新濠天地 澳門', note: '實際場次依購票為準；可一鍵與 2/3 對調', isDancingWater: true, done: false },
-
-        // Day 5 (2/5 五・返台)
-        { id: 'd5-1', date: '2027-02-05', time: '09:30', title: '巴黎人早餐 / 採買伴手禮', category: '購物', location: '澳門巴黎人酒店', note: '最後採購手信', done: false },
-        { id: 'd5-2', date: '2027-02-05', time: '11:00', title: '退房前往澳門國際機場', category: '交通', location: '澳門國際機場', note: '路氹城車程約 10–15 分鐘，預留報到時間', done: false },
-        { id: 'd5-3', date: '2027-02-05', time: '13:15', title: 'MFM→TPE 長榮航班 (14:55抵達台北)', category: '交通', location: '澳門國際機場', note: '直飛 1 小時 40 分鐘，平安返家', done: false },
-      ],
-      places: [
-        // 9 個指定澳門景點美食
-        { id: 'p-m1', name: '贏到粥', type: '美食', area: '澳門半島', note: '卜卜蜆鍋人氣名店，建議提前訂位', mapQuery: '贏到粥 澳門', visited: false },
-        { id: 'p-m2', name: '澳門上葡京酒店', type: '景點', area: '路氹城', note: '歐式建築花園超好拍', mapQuery: '澳門上葡京酒店', visited: false },
-        { id: 'p-m3', name: '利軒冰室', type: '美食', area: '澳門半島', note: '半島區人氣冰室早午餐', mapQuery: '利軒冰室 澳門', visited: false },
-        { id: 'p-m4', name: "Ho's Cafe 何老師窗台咖啡", type: '美食', area: '澳門半島', note: '特色窗台咖啡與下午茶', mapQuery: "Ho's Cafe 何老師窗台咖啡 澳門", visited: false },
-        { id: 'p-m5', name: '大三巴牌坊', type: '景點', area: '澳門半島', note: '順遊議事亭前地與周邊街道', mapQuery: '大三巴牌坊 澳門', visited: false },
-        { id: 'p-m6', name: '1601 婆仔屋', type: '景點', area: '澳門半島', note: '澳葡風老建築文青景點', mapQuery: '1601 婆仔屋 澳門', visited: false },
-        { id: 'p-m7', name: 'teamLab 澳門', type: '景點', area: '路氹城', note: '位於威尼斯人金光會展，可走室內連通廊道', mapQuery: 'teamLab 超自然空間 澳門', visited: false },
-        { id: 'p-m8', name: '帝王點心', type: '美食', area: '澳門半島', note: '半島區港式點心', mapQuery: '帝王點心 澳門', visited: false },
-        { id: 'p-m9', name: '安德魯蛋撻', type: '美食', area: '路氹城', note: '威尼斯人分店就近購買即可', mapQuery: '安德魯餅店 威尼斯人', visited: false },
-
-        // 2 間住宿飯店
-        { id: 'p-h1', name: '澳門十六浦索菲特大酒店', type: '景點', area: '澳門半島', note: '2/1–2/3 入住（2晚2間房，NT$10,813，不可退款/不含早餐）', mapQuery: '澳門十六浦索菲特大酒店', visited: false },
-        { id: 'p-h2', name: '澳門巴黎人酒店', type: '景點', area: '路氹城', note: '2/3–2/5 入住（2晚2間房，NT$15,318，已勾選連通/相鄰房，附免費接駁）', mapQuery: '澳門巴黎人酒店', visited: false },
-
-        // 香港東涌 Outlet & 台灣無分店美食
-        { id: 'p-hk1', name: '東薈城名店倉 Citygate Outlets', type: '景點', area: '香港東涌', note: '10:00–22:00｜港鐵東涌站旁大型 Outlet', mapQuery: '東薈城名店倉 香港東涌', visited: false },
-        { id: 'p-hk2', name: '老祖食堂', type: '美食', area: '香港東涌', note: '7F 食代館 / 人均 HK$51–100 / 黯然銷魂飯（台灣無分店）', mapQuery: '老祖食堂 東薈城名店倉', visited: false },
-        { id: 'p-hk3', name: '羅麥記', type: '美食', area: '香港東涌', note: '5F 510號舖 / 人均 HK$51–100 / 懷舊港式茶餐廳（台灣無分店）', mapQuery: '羅麥記 東薈城名店倉', visited: false },
-        { id: 'p-hk4', name: '錦麗 Phở Lệ', type: '美食', area: '香港東涌', note: '7F 703號舖 / 人均 HK$51–100 / 越南牛骨粉（台灣無分店）', mapQuery: '錦麗 東薈城名店倉', visited: false },
-        { id: 'p-hk5', name: 'QUE', type: '美食', area: '香港東涌', note: '2F 284–285號舖 / 人均 HK$101–200 / 日式西餐壽司塔可（台灣無分店）', mapQuery: 'QUE 東薈城名店倉', visited: false },
-        { id: 'p-hk6', name: '俺流鹽拉麵', type: '美食', area: '香港東涌', note: '3F 306號舖 / 人均 HK$51–100 / 東京澀谷鹽味拉麵（台灣無分店）', mapQuery: '俺流鹽拉麵 東薈城名店倉', visited: false },
-        { id: 'p-hk7', name: 'Banchan and Cook', type: '美食', area: '香港東涌', note: '3F 334號舖 / 人均 HK$101–200 / 創意韓食（台灣無分店）', mapQuery: 'Banchan and Cook 東薈城名店倉', visited: false },
-        { id: 'p-hk8', name: 'Bakehouse', type: '美食', area: '香港東涌', note: 'GF G19號舖 / 人氣酸種蛋撻（台灣無分店）', mapQuery: 'Bakehouse 東薈城名店倉', visited: false },
-        { id: 'p-hk9', name: 'Cupping Room Coffee Roasters', type: '美食', area: '香港東涌', note: '2F 263號舖 / 香港本土精品咖啡（台灣無分店）', mapQuery: 'Cupping Room 東薈城名店倉', visited: false },
-      ],
-      expenses: [
-        { id: 'e-1', date: '2027-02-01', category: '交通', item: '來回機票 (長榮×4人)', amount: 37236, currency: 'TWD', note: 'NT$9,309 / 人（去程由澳門航空營運）' },
-        { id: 'e-2', date: '2027-02-01', category: '住宿', item: '澳門十六浦索菲特 (2晚2間房)', amount: 10813, currency: 'TWD', note: '2/1–2/3 含稅、不可退款、不含早餐' },
-        { id: 'e-3', date: '2027-02-03', category: '住宿', item: '澳門巴黎人酒店 (2晚2間房)', amount: 15318, currency: 'TWD', note: '2/3–2/5 含稅、已勾選連通/相鄰房' },
-      ],
-      transport: [
-        { id: 't-1', mode: '去香港', title: '港珠澳大橋金巴 → B6 巴士直達東涌', note: '從港珠澳大橋澳門邊檢大樓搭金巴至香港口岸，再轉 B6 巴士直達東涌 / 東薈城名店倉。提醒：2/2 目標 18:00 返澳，建議最晚 16:30 從東涌出發。', mapQuery: '港珠澳大橋澳門邊檢大樓' },
-        { id: 't-2', mode: '去香港', title: '東薈城名店倉（香港端目的地）', note: '位於港鐵東涌站旁，B6 巴士總站下車即達，逛街吃飯非常方便。', mapQuery: '東薈城名店倉 香港東涌' },
-        { id: 't-3', mode: '去香港', title: '備案：外港客運碼頭（船班）', note: '若改搭船前往香港上環，可由澳門半島外港客運碼頭出發（十六浦過去較近）。', mapQuery: '外港客運碼頭 澳門' },
-        { id: 't-4', mode: '發財車', title: '澳門巴黎人 / 倫敦人 / 威尼斯人 / 十六浦 免費接駁車', note: '往返機場、碼頭、關閘與口岸非常省錢。部分酒店路線或班次可能需出示憑證，現場以飯店告示為準。', mapQuery: '澳門巴黎人酒店' },
-        { id: 't-5', mode: '輕軌', title: '路氹城室內連通廊道 & 澳門輕軌', note: '路氹城飯店間多有室內連通廊道（巴黎人 ↔ 威尼斯人 ↔ 倫敦人），短程步行吹冷氣最省力；跨區再搭輕軌氹仔線。', mapQuery: '澳門輕軌 路氹西站' },
-        { id: 't-6', mode: '巴士', title: '澳門公共巴士搭乘提醒', note: '搭巴士建議備好零錢（不設找續）或使用澳門通、聚易用(MPay/支付寶等)支付。', mapQuery: '澳門國際機場' },
-      ]
-    };
-
-    let state = loadState();
-    let selectedDay = '2027-02-01';
-    let placeFilter = '全部';
-    let expenseFilter = '全部';
-    let transportFilter = '全部';
-    let activeCurrency = 'MOP';
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) return JSON.parse(raw);
-      } catch (e) {
-        console.warn('無法讀取 localStorage，使用預設資料', e);
-      }
-      return JSON.parse(JSON.stringify(DEFAULT_DATA));
-    }
-
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
-        console.warn('儲存失敗', e);
-      }
-    }
-
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    function escapeJs(str) {
-      return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.remove('opacity-0');
-      el.classList.add('opacity-100');
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => {
-        el.classList.remove('opacity-100');
-        el.classList.add('opacity-0');
-      }, 2200);
-    }
-
-    // 複製地址/名稱（使用 execCommand 確保 iFrame 與手機皆可運作）
-    function copyText(text) {
-      const val = String(text || '');
-      try {
-        const ta = document.createElement('textarea');
-        ta.value = val;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        ta.setSelectionRange(0, val.length);
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-        showToast(`已複製：${val}`);
-      } catch (e) {
-        showToast(`請手動複製：${val}`);
-      }
-    }
-
-    // 產生標準 HTML <a> 地圖連結與「複製」按鈕（絕不使用 window.open）
-    function renderMapActions(query, extraHtml = '') {
-      const qRaw = query || '澳門';
-      const qEnc = encodeURIComponent(qRaw);
-      const googleUrl = `https://www.google.com/maps/search/?api=1&query=${qEnc}`;
-      const amapUrl = `https://uri.amap.com/search?keyword=${qEnc}`;
-      return `
-        <div class="flex flex-wrap items-center gap-1.5 pt-1">
-          ${extraHtml}
-          <a href="${googleUrl}" target="_blank" rel="noopener noreferrer"
-             class="inline-flex items-center gap-1 text-xs font-semibold bg-porcelain border border-azulejo/25 text-azulejo px-2.5 py-1.5 rounded-lg active:scale-95 transition">
-            Google 地圖
-          </a>
-          <a href="${amapUrl}" target="_blank" rel="noopener noreferrer"
-             class="inline-flex items-center gap-1 text-xs font-semibold bg-porcelain border border-azulejo/25 text-azulejo px-2.5 py-1.5 rounded-lg active:scale-95 transition">
-            高德地圖
-          </a>
-          <button type="button" onclick="copyText('${escapeJs(qRaw)}')"
-             class="inline-flex items-center gap-1 text-xs font-semibold bg-white border border-slate-200 text-slate-600 px-2.5 py-1.5 rounded-lg active:scale-95 transition">
-            複製
-          </button>
-        </div>`;
-    }
-
-    /* 分頁切換 */
-    function switchTab(tabId) {
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
-      document.getElementById(`tab-${tabId}`).classList.remove('hidden');
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        const active = btn.dataset.tab === tabId;
-        btn.classList.toggle('text-azulejo', active);
-        btn.classList.toggle('text-slate-400', !active);
-      });
-      window.scrollTo({ top: 0, behavior: 'instant' });
-    }
-
-    /* 彈窗控制 */
-    function openModal(id) {
-      const el = document.getElementById(id);
-      el.classList.remove('hidden');
-      el.classList.add('flex');
-    }
-    function closeModal(id) {
-      const el = document.getElementById(id);
-      el.classList.add('hidden');
-      el.classList.remove('flex');
-    }
-
-    /* 匯率邏輯 */
-    function updateHeaderRate() {
-      document.getElementById('headerRateBadge').textContent = `MOP 1 ≈ TWD ${Number(state.rates.mopToTwd).toFixed(2)}`;
-      document.getElementById('rateUpdatedText').textContent = `更新時間：${state.rates.updatedAt || '手動設定'}`;
-      document.getElementById('pegOneToOne').checked = !!state.rates.pegOneToOne;
-    }
-
-    async function fetchLiveRates() {
-      const spin = document.getElementById('rateSpinIcon');
-      spin.classList.add('inline-block', 'animate-spin');
-      try {
-        const res = await fetch('https://open.er-api.com/v6/latest/MOP');
-        if (!res.ok) throw new Error('API 錯誤');
-        const data = await res.json();
-        if (data && data.rates && data.rates.TWD && data.rates.HKD) {
-          state.rates.mopToTwd = Number(data.rates.TWD.toFixed(3));
-          state.rates.hkdToTwd = Number((data.rates.TWD / data.rates.HKD).toFixed(3));
-          state.rates.mopPerHkd = Number((1 / data.rates.HKD).toFixed(3));
-          const now = new Date();
-          state.rates.updatedAt = `${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')} 即時`;
-          saveState();
-          updateHeaderRate();
-          onCurrencyInput(activeCurrency);
-          renderExpenses();
-          showToast('已更新即時匯率');
-        }
-      } catch (e) {
-        showToast('無法取得即時匯率，保留目前設定');
-      } finally {
-        spin.classList.remove('animate-spin');
-      }
-    }
-
-    function openSettingsModal() {
-      document.getElementById('settingMopToTwd').value = state.rates.mopToTwd;
-      document.getElementById('settingHkdToTwd').value = state.rates.hkdToTwd;
-      openModal('settingsModal');
-    }
-
-    function saveSettings() {
-      const m = parseFloat(document.getElementById('settingMopToTwd').value);
-      const h = parseFloat(document.getElementById('settingHkdToTwd').value);
-      if (m > 0) state.rates.mopToTwd = m;
-      if (h > 0) state.rates.hkdToTwd = h;
-      state.rates.updatedAt = '手動設定';
-      saveState();
-      updateHeaderRate();
-      onCurrencyInput(activeCurrency);
-      renderExpenses();
-      closeModal('settingsModal');
-      showToast('已儲存匯率設定');
-    }
-
-    function toTWD(amount, currency) {
-      const val = Number(amount) || 0;
-      if (currency === 'TWD') return val;
-      if (currency === 'MOP') return val * (state.rates.mopToTwd || 4.05);
-      if (currency === 'HKD') {
-        return state.rates.pegOneToOne
-          ? val * (state.rates.mopToTwd || 4.05)
-          : val * (state.rates.hkdToTwd || 4.17);
-      }
-      return val;
-    }
-
-    /* ==================== TAB 1: 行程渲染 ==================== */
-    function renderDaySelector() {
-      const el = document.getElementById('daySelector');
-      el.innerHTML = DAYS.map(d => {
-        const active = d.date === selectedDay;
-        return `<button onclick="selectDay('${d.date}')" class="shrink-0 px-3.5 py-2 rounded-2xl border text-center transition active:scale-95 ${
-          active
-            ? 'bg-azulejo text-white border-azulejo shadow-sm'
-            : 'bg-cream text-ink border-azulejo/20'
-        }">
-          <div class="text-sm font-bold leading-tight">${d.label}</div>
-          <div class="text-[10px] ${active ? 'text-blue-100' : 'text-slate-400'}">${d.sub}</div>
-        </button>`;
-      }).join('');
-
-      const dayInfo = DAYS.find(d => d.date === selectedDay);
-      document.getElementById('daySummaryBar').innerHTML = `<span>${dayInfo ? dayInfo.theme : ''}</span>`;
-      document.getElementById('hkBanner').classList.toggle('hidden', selectedDay !== '2027-02-02');
-    }
-
-    function selectDay(date) {
-      selectedDay = date;
-      renderDaySelector();
-      renderItinerary();
-    }
-
-    function renderItinerary() {
-      const list = document.getElementById('itineraryList');
-      const items = state.itinerary
-        .filter(i => i.date === selectedDay)
-        .sort((a, b) => (a.time || '').localeCompare(b.time || ''));
-
-      if (!items.length) {
-        list.innerHTML = `<div class="bg-cream rounded-2xl p-6 text-center text-slate-400 text-sm border border-dashed border-azulejo/25">這一天還沒有安排行程，點擊右下角「+ 新增行程」吧！</div>`;
-        return;
-      }
-
-      list.innerHTML = items.map(item => {
-        const isDW = item.isDancingWater || (item.title || '').includes('水舞間');
-        const swapTarget = item.date === '2027-02-03' ? '2027-02-04' : '2027-02-03';
-        const swapLabel = item.date === '2027-02-03' ? '改至 2/4' : '改至 2/3';
-        const extraBtn = (isDW && (item.date === '2027-02-03' || item.date === '2027-02-04'))
-          ? `<button type="button" onclick="swapDancingWater('${item.id}', '${swapTarget}')" class="text-xs font-bold bg-terracotta text-white px-2.5 py-1.5 rounded-lg shadow-sm active:scale-95 transition">⇄ ${swapLabel}</button>`
-          : '';
-
-        return `
-        <div class="bg-cream rounded-2xl p-3.5 shadow-sm border ${item.done ? 'border-sage/40 opacity-80' : 'border-azulejo/15'} flex gap-3">
-          <button onclick="toggleItineraryDone('${item.id}')" class="mt-1 w-6 h-6 shrink-0 rounded-full border-2 flex items-center justify-center transition ${
-            item.done ? 'bg-sage border-sage text-white' : 'border-azulejo/40 text-transparent'
-          }">✓</button>
-          <div class="flex-1 min-w-0 space-y-1.5">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2 min-w-0">
-                <span class="text-xs font-bold text-terracotta bg-terracotta/10 px-2 py-0.5 rounded-lg">${escapeHtml(item.time || '--:--')}</span>
-                <span class="text-[11px] font-semibold text-azulejo bg-azulejo/10 px-2 py-0.5 rounded-lg">${escapeHtml(item.category)}</span>
-              </div>
-              <button onclick="deleteItinerary('${item.id}')" class="text-slate-300 hover:text-red-500 text-sm px-1" title="刪除">✕</button>
-            </div>
-            <h3 class="font-bold text-base leading-snug ${item.done ? 'line-through text-slate-400' : 'text-ink'}">${escapeHtml(item.title)}</h3>
-            ${item.note ? `<p class="text-xs text-slate-500 leading-relaxed">${escapeHtml(item.note)}</p>` : ''}
-            ${renderMapActions(item.location || item.title, extraBtn)}
-          </div>
-        </div>`;
-      }).join('');
-    }
-
-    function toggleItineraryDone(id) {
-      const item = state.itinerary.find(i => i.id === id);
-      if (item) { item.done = !item.done; saveState(); renderItinerary(); }
-    }
-    function deleteItinerary(id) {
-      state.itinerary = state.itinerary.filter(i => i.id !== id);
-      saveState(); renderItinerary(); showToast('已刪除行程');
-    }
-    function swapDancingWater(id, targetDate) {
-      const item = state.itinerary.find(i => i.id === id);
-      if (!item) return;
-      item.date = targetDate;
-      saveState();
-      selectDay(targetDate);
-      showToast(`已將《水舞間》移至 ${targetDate.slice(5).replace('-', '/')}`);
-    }
-    function openItineraryModal() {
-      document.getElementById('itDay').value = selectedDay;
-      document.getElementById('itTitle').value = '';
-      document.getElementById('itLoc').value = '';
-      document.getElementById('itNote').value = '';
-      openModal('itineraryModal');
-    }
-    function saveItineraryItem() {
-      const title = document.getElementById('itTitle').value.trim();
-      if (!title) return showToast('請輸入行程標題');
-      const date = document.getElementById('itDay').value;
-      state.itinerary.push({
-        id: 'i_' + Date.now(),
-        date,
-        time: document.getElementById('itTime').value || '10:00',
-        title,
-        category: document.getElementById('itCat').value,
-        location: document.getElementById('itLoc').value.trim() || title,
-        note: document.getElementById('itNote').value.trim(),
-        done: false
-      });
-      saveState();
-      closeModal('itineraryModal');
-      selectDay(date);
-      showToast('已加入行程表');
-    }
-
-    /* ==================== TAB 2: 清單渲染 ==================== */
-    function renderPlaceFilters() {
-      const cats = ['全部', '景點', '美食', '澳門半島', '路氹城', '香港東涌'];
-      document.getElementById('placeFilters').innerHTML = cats.map(c => `
-        <button onclick="setPlaceFilter('${c}')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition ${
-          placeFilter === c ? 'bg-azulejo text-white border-azulejo' : 'bg-cream text-ink border-azulejo/20'
-        }">${c}</button>
-      `).join('');
-    }
-    function setPlaceFilter(f) { placeFilter = f; renderPlaceFilters(); renderPlaces(); }
-
-    function renderPlaces() {
-      const q = (document.getElementById('placeSearch').value || '').trim().toLowerCase();
-      const filtered = state.places.filter(p => {
-        const matchFilter = placeFilter === '全部' || p.type === placeFilter || p.area === placeFilter;
-        const matchSearch = !q || p.name.toLowerCase().includes(q) || (p.note || '').toLowerCase().includes(q) || (p.area || '').toLowerCase().includes(q);
-        return matchFilter && matchSearch;
-      });
-      const list = document.getElementById('placesList');
-      if (!filtered.length) {
-        list.innerHTML = `<div class="bg-cream rounded-2xl p-6 text-center text-slate-400 text-sm">找不到符合的清單項目</div>`;
-        return;
-      }
-      list.innerHTML = filtered.map(p => {
-        const addBtn = `<button type="button" onclick="addPlaceToItinerary('${p.id}')" class="text-xs font-bold bg-terracotta/15 text-terracotta px-2.5 py-1.5 rounded-lg active:scale-95 transition">+ 加到行程</button>`;
-        const areaBadgeClass = p.area === '香港東涌' ? 'bg-amber-100 text-amber-800' : 'bg-porcelain text-slate-600';
-        return `
-        <div class="bg-cream rounded-2xl p-3.5 shadow-sm border ${p.visited ? 'border-sage/40 opacity-80' : 'border-azulejo/15'} flex gap-3">
-          <button onclick="togglePlaceVisited('${p.id}')" class="mt-0.5 w-6 h-6 shrink-0 rounded-lg border-2 flex items-center justify-center transition ${
-            p.visited ? 'bg-sage border-sage text-white' : 'border-azulejo/40 text-transparent'
-          }">✓</button>
-          <div class="flex-1 min-w-0 space-y-1.5">
-            <div class="flex items-start justify-between gap-2">
-              <h3 class="font-bold text-base leading-snug ${p.visited ? 'line-through text-slate-400' : 'text-ink'}">${escapeHtml(p.name)}</h3>
-              <div class="flex gap-1 shrink-0">
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md ${p.type === '美食' ? 'bg-terracotta/15 text-terracotta' : 'bg-azulejo/10 text-azulejo'}">${escapeHtml(p.type)}</span>
-                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md ${areaBadgeClass}">${escapeHtml(p.area)}</span>
-              </div>
-            </div>
-            ${p.note ? `<p class="text-xs text-slate-500 leading-relaxed">${escapeHtml(p.note)}</p>` : ''}
-            ${renderMapActions(p.mapQuery || `${p.name} ${p.area === '香港東涌' ? '東薈城名店倉 香港' : '澳門'}`, addBtn)}
-          </div>
-        </div>`;
-      }).join('');
-    }
-    function togglePlaceVisited(id) {
-      const p = state.places.find(x => x.id === id);
-      if (p) { p.visited = !p.visited; saveState(); renderPlaces(); }
-    }
-    function addPlaceToItinerary(id) {
-      const p = state.places.find(x => x.id === id);
-      if (!p) return;
-      document.getElementById('itDay').value = p.area === '香港東涌' ? '2027-02-02' : selectedDay;
-      document.getElementById('itTitle').value = p.name;
-      document.getElementById('itCat').value = p.type;
-      document.getElementById('itLoc').value = p.mapQuery || `${p.name} 澳門`;
-      document.getElementById('itNote').value = p.note || '';
-      openModal('itineraryModal');
-    }
-    function openPlaceModal() {
-      document.getElementById('plName').value = '';
-      document.getElementById('plNote').value = '';
-      openModal('placeModal');
-    }
-    function savePlaceItem() {
-      const name = document.getElementById('plName').value.trim();
-      if (!name) return showToast('請輸入名稱');
-      const area = document.getElementById('plArea').value;
-      state.places.unshift({
-        id: 'p_' + Date.now(),
-        name,
-        type: document.getElementById('plType').value,
-        area,
-        note: document.getElementById('plNote').value.trim(),
-        mapQuery: `${name} ${area === '香港東涌' ? '香港東涌' : '澳門'}`,
-        visited: false
-      });
-      saveState(); closeModal('placeModal'); renderPlaces(); showToast('已新增至清單');
-    }
-
-    /* ==================== TAB 3: 換算 ==================== */
-    function setActiveCurrency(cur) {
-      activeCurrency = cur;
-      ['MOP', 'HKD', 'TWD'].forEach(c => {
-        const w = document.getElementById(`wrap-${c}`);
-        w.classList.toggle('border-azulejo', c === cur);
-        w.classList.toggle('border-transparent', c !== cur);
-      });
-    }
-    function togglePegOneToOne() {
-      state.rates.pegOneToOne = document.getElementById('pegOneToOne').checked;
-      saveState();
-      onCurrencyInput(activeCurrency);
-      renderExpenses();
-    }
-    function onCurrencyInput(source) {
-      const val = parseFloat(document.getElementById(`input-${source}`).value) || 0;
-      const mopPerHkd = state.rates.pegOneToOne ? 1 : (state.rates.mopPerHkd || 1.03);
-      const mopToTwd = state.rates.mopToTwd || 4.05;
-      let mop = val;
-      if (source === 'HKD') mop = val * mopPerHkd;
-      if (source === 'TWD') mop = val / mopToTwd;
-      const hkd = mop / mopPerHkd;
-      const twd = mop * mopToTwd;
-      if (source !== 'MOP') document.getElementById('input-MOP').value = mop ? Number(mop.toFixed(2)) : '';
-      if (source !== 'HKD') document.getElementById('input-HKD').value = hkd ? Number(hkd.toFixed(2)) : '';
-      if (source !== 'TWD') document.getElementById('input-TWD').value = twd ? Number(twd.toFixed(1)) : '';
-    }
-    function pressKey(k) {
-      const input = document.getElementById(`input-${activeCurrency}`);
-      if (k === 'C') { input.value = ''; }
-      else if (k === '.' && input.value.includes('.')) return;
-      else { input.value = (input.value === '0' && k !== '.') ? k : input.value + k; }
-      onCurrencyInput(activeCurrency);
-    }
-    function addQuickAmount(num) {
-      const input = document.getElementById(`input-${activeCurrency}`);
-      const cur = parseFloat(input.value) || 0;
-      input.value = cur + num;
-      onCurrencyInput(activeCurrency);
-    }
-    function sendToExpense() {
-      const amt = parseFloat(document.getElementById(`input-${activeCurrency}`).value) || 0;
-      switchTab('expenses');
-      document.getElementById('exAmount').value = amt || '';
-      document.getElementById('exCurrency').value = activeCurrency;
-      document.getElementById('exDate').value = selectedDay;
-      document.getElementById('exItem').value = '';
-      document.getElementById('exNote').value = '';
-      openModal('expenseModal');
-    }
-
-    /* ==================== TAB 4: 記帳 ==================== */
-    function renderExpenseFilters() {
-      const cats = ['全部', '交通', '住宿', '餐飲', '門票', '購物', '其他'];
-      document.getElementById('expenseFilters').innerHTML = cats.map(c => `
-        <button onclick="setExpenseFilter('${c}')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition ${
-          expenseFilter === c ? 'bg-azulejo text-white border-azulejo' : 'bg-cream text-ink border-azulejo/20'
-        }">${c}</button>
-      `).join('');
-    }
-    function setExpenseFilter(f) { expenseFilter = f; renderExpenseFilters(); renderExpenses(); }
-
-    function renderExpenses() {
-      const totalTwd = state.expenses.reduce((sum, e) => sum + toTWD(e.amount, e.currency), 0);
-      const totalMop = totalTwd / (state.rates.mopToTwd || 4.05);
-      document.getElementById('totalTwdText').textContent = `NT$${Math.round(totalTwd).toLocaleString()}`;
-      document.getElementById('totalMopText').textContent = `≈ MOP ${Math.round(totalMop).toLocaleString()}`;
-      document.getElementById('perPersonTwdText').textContent = `NT$${Math.round(totalTwd / 4).toLocaleString()}`;
-      document.getElementById('perPersonMopText').textContent = `≈ MOP ${Math.round(totalMop / 4).toLocaleString()}`;
-
-      const list = document.getElementById('expensesList');
-      const items = state.expenses.filter(e => expenseFilter === '全部' || e.category === expenseFilter);
-      if (!items.length) {
-        list.innerHTML = `<div class="bg-cream rounded-2xl p-6 text-center text-slate-400 text-sm">此分類尚無消費紀錄</div>`;
-        return;
-      }
-      list.innerHTML = items.map(e => {
-        const twd = Math.round(toTWD(e.amount, e.currency));
-        const amtLabel = e.currency === 'TWD' ? `NT$${Number(e.amount).toLocaleString()}` : `${e.currency} ${Number(e.amount).toLocaleString()}`;
-        return `
-        <div class="bg-cream rounded-2xl p-3.5 shadow-sm border border-azulejo/15 flex items-center justify-between gap-3">
-          <div class="min-w-0">
-            <div class="flex items-center gap-2">
-              <span class="text-[11px] font-bold text-azulejo bg-azulejo/10 px-2 py-0.5 rounded-md">${e.date.slice(5).replace('-', '/')}</span>
-              <span class="text-[11px] text-terracotta font-semibold">${escapeHtml(e.category)}</span>
-            </div>
-            <p class="font-bold text-sm text-ink mt-1 truncate">${escapeHtml(e.item)}</p>
-            ${e.note ? `<p class="text-[11px] text-slate-400 truncate">${escapeHtml(e.note)}</p>` : ''}
-          </div>
-          <div class="text-right shrink-0 flex items-center gap-2">
-            <div>
-              <p class="font-bold text-sm text-ink">${amtLabel}</p>
-              ${e.currency !== 'TWD' ? `<p class="text-[11px] text-slate-400">≈ NT$${twd.toLocaleString()}</p>` : ''}
-            </div>
-            <button onclick="deleteExpense('${e.id}')" class="text-slate-300 hover:text-red-500 text-sm px-1">✕</button>
-          </div>
-        </div>`;
-      }).join('');
-    }
-    function openExpenseModal() {
-      document.getElementById('exDate').value = selectedDay;
-      document.getElementById('exItem').value = '';
-      document.getElementById('exAmount').value = '';
-      document.getElementById('exNote').value = '';
-      openModal('expenseModal');
-    }
-    function saveExpenseItem() {
-      const item = document.getElementById('exItem').value.trim();
-      const amount = parseFloat(document.getElementById('exAmount').value);
-      if (!item || !amount) return showToast('請輸入項目名稱與金額');
-      state.expenses.unshift({
-        id: 'e_' + Date.now(),
-        date: document.getElementById('exDate').value,
-        category: document.getElementById('exCat').value,
-        item,
-        amount,
-        currency: document.getElementById('exCurrency').value,
-        note: document.getElementById('exNote').value.trim()
-      });
-      saveState(); closeModal('expenseModal'); renderExpenses(); showToast('已儲存消費');
-    }
-    function deleteExpense(id) {
-      state.expenses = state.expenses.filter(e => e.id !== id);
-      saveState(); renderExpenses(); showToast('已刪除消費');
-    }
-    function exportExpensesCSV() {
-      const header = '日期,分類,項目,金額,幣別,折合TWD(預估),備註\n';
-      const rows = state.expenses.map(e => {
-        const twd = Math.round(toTWD(e.amount, e.currency));
-        return `${e.date},${e.category},"${(e.item||'').replace(/"/g,'""')}",${e.amount},${e.currency},${twd},"${(e.note||'').replace(/"/g,'""')}"`;
-      }).join('\n');
-      downloadFile('macau_expenses.csv', '\uFEFF' + header + rows, 'text/csv;charset=utf-8;');
-      showToast('已匯出 CSV 記帳表');
-    }
-
-    /* ==================== TAB 5: 交通 ==================== */
-    function renderTransportFilters() {
-      const modes = ['全部', '去香港', '發財車', '巴士', '輕軌'];
-      document.getElementById('transportFilters').innerHTML = modes.map(m => `
-        <button onclick="setTransportFilter('${m}')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition ${
-          transportFilter === m ? 'bg-azulejo text-white border-azulejo' : 'bg-cream text-ink border-azulejo/20'
-        }">${m}</button>
-      `).join('');
-    }
-    function setTransportFilter(f) { transportFilter = f; renderTransportFilters(); renderTransport(); }
-
-    function renderTransport() {
-      const items = state.transport.filter(t => transportFilter === '全部' || t.mode === transportFilter);
-      document.getElementById('transportList').innerHTML = items.map(t => `
-        <div class="bg-cream rounded-2xl p-4 shadow-sm border border-azulejo/15 space-y-2">
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <span class="text-[11px] font-bold px-2 py-0.5 rounded-md ${t.mode === '去香港' ? 'bg-terracotta/15 text-terracotta' : 'bg-azulejo/10 text-azulejo'}">${escapeHtml(t.mode)}</span>
-              <h3 class="font-bold text-base text-ink mt-1">${escapeHtml(t.title)}</h3>
-            </div>
-            <button onclick="deleteTransport('${t.id}')" class="text-slate-300 hover:text-red-500 text-sm px-1">✕</button>
-          </div>
-          <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(t.note)}</p>
-          ${t.mapQuery ? renderMapActions(t.mapQuery) : ''}
-        </div>
-      `).join('');
-    }
-    function openTransportModal() {
-      document.getElementById('trTitle').value = '';
-      document.getElementById('trNote').value = '';
-      document.getElementById('trMap').value = '';
-      openModal('transportModal');
-    }
-    function saveTransportItem() {
-      const title = document.getElementById('trTitle').value.trim();
-      if (!title) return showToast('請輸入路線或標題');
-      state.transport.unshift({
-        id: 't_' + Date.now(),
-        mode: document.getElementById('trMode').value,
-        title,
-        note: document.getElementById('trNote').value.trim(),
-        mapQuery: document.getElementById('trMap').value.trim()
-      });
-      saveState(); closeModal('transportModal'); renderTransport(); showToast('已儲存交通筆記');
-    }
-    function deleteTransport(id) {
-      state.transport = state.transport.filter(t => t.id !== id);
-      saveState(); renderTransport(); showToast('已刪除筆記');
-    }
-
-    /* 匯出 / 匯入 JSON & 重置 */
-    function downloadFile(filename, content, mime) {
-      const blob = new Blob([content], { type: mime });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    }
-    function exportJSON() {
-      downloadFile('macau_trip_v2_backup.json', JSON.stringify(state, null, 2), 'application/json');
-      showToast('已匯出 JSON 備份');
-    }
-    function importJSON(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = e => {
-        try {
-          const parsed = JSON.parse(e.target.result);
-          if (parsed && parsed.itinerary) {
-            state = parsed;
-            saveState();
-            init();
-            closeModal('settingsModal');
-            showToast('已成功還原備份');
-          } else {
-            showToast('檔案格式不符');
-          }
-        } catch {
-          showToast('讀取 JSON 失敗');
-        }
-      };
-      reader.readAsText(file);
-    }
-    function resetDefaultData() {
-      state = JSON.parse(JSON.stringify(DEFAULT_DATA));
-      saveState();
-      init();
-      closeModal('settingsModal');
-      showToast('已重置回預設旅遊資料');
-    }
-
-    /* 初始化 */
-    function init() {
-      updateHeaderRate();
-      renderDaySelector();
-      renderItinerary();
-      renderPlaceFilters();
-      renderPlaces();
-      setActiveCurrency('MOP');
-      onCurrencyInput('MOP');
-      renderExpenseFilters();
-      renderExpenses();
-      renderTransportFilters();
-      renderTransport();
-    }
-
-    window.addEventListener('DOMContentLoaded', init);
-  </script>
+switchTab("itinerary");renderDays();renderItin();renderPlaceFilters();renderPlaces();
+setCur("MOP");rateUI();convert("MOP");renderExpFilters();renderExp();renderTrFilters();renderTr();
+</script>
 </body>
 </html>
