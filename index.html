@@ -75,6 +75,9 @@ nav button.on{color:var(--blue)}nav button.on .ic{transform:translateY(-1px)}nav
 #toast{position:fixed;top:76px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 18px;border-radius:999px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s;z-index:50;max-width:90vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .empty{text-align:center;color:var(--muted);font-size:13px;padding:28px 0}
 .foot{text-align:center;color:var(--muted);font-size:11.5px;margin-top:22px;line-height:1.7}
+.tag.custom{background:#E7F0E9;color:var(--sage)}
+.acts .editb{background:#EEF4F9}
+.acts .delb{background:#FDF0EC;color:#B64A2B;border-color:rgba(182,74,43,.25)}
 .switch{display:flex;justify-content:space-between;align-items:center;background:#FBF7EF;border-radius:14px;padding:12px 14px;font-size:13px;font-weight:600;margin-bottom:12px}
 </style>
 </head>
@@ -96,12 +99,41 @@ nav button.on{color:var(--blue)}nav button.on .ic{transform:translateY(-1px)}nav
     <div class="theme" id="theme"></div>
     <div class="banner" id="hkBanner" hidden>🇭🇰 香港東涌一日遊｜目標 18:00 前返回澳門，建議 16:30 就往口岸移動，預留通關排隊時間。</div>
     <div id="itinList"></div>
+    <div class="card"><h3 id="itFormTitle" style="margin-bottom:10px">＋ 新增行程</h3>
+      <form class="add" onsubmit="return addItin(event)">
+        <div class="cols">
+          <select id="itDate"><option value="2027-02-01">Day 1・2/1 半島</option><option value="2027-02-02">Day 2・2/2 東涌</option><option value="2027-02-03">Day 3・2/3 換宿</option><option value="2027-02-04">Day 4・2/4 水舞間</option><option value="2027-02-05">Day 5・2/5 返台</option></select>
+          <input id="itTime" type="time" value="10:00" required>
+        </div>
+        <div class="cols">
+          <select id="itCat"><option>景點</option><option>美食</option><option>交通</option><option>住宿</option><option>表演</option><option>購物</option><option>其他</option></select>
+          <input id="itLoc" placeholder="地點（地圖搜尋用，選填）">
+        </div>
+        <input id="itTitle" placeholder="行程名稱，例如：澳門塔觀光" required>
+        <input id="itNote" placeholder="備註（選填）">
+        <button class="primary" id="itSubmit" style="margin-top:2px">＋ 新增行程</button>
+        <button type="button" class="ghost" id="itCancel" hidden onclick="cancelItinEdit()">取消編輯</button>
+      </form>
+    </div>
   </section>
 
   <section id="tab-places" class="panel">
     <input class="search" id="placeSearch" type="search" placeholder="搜尋景點、美食、飯店、東涌 Outlet…" oninput="renderPlaces()">
     <div class="filters" id="placeFilters"></div>
     <div id="placesList"></div>
+    <div class="card"><h3 id="plFormTitle" style="margin-bottom:10px">＋ 新增地點</h3>
+      <form class="add" onsubmit="return addPlace(event)">
+        <input id="plName" placeholder="地點名稱，例如：澳門塔" required>
+        <div class="cols">
+          <select id="plType"><option>景點</option><option>美食</option><option>購物</option><option>其他</option></select>
+          <select id="plArea"><option>澳門半島</option><option>路氹城</option><option>氹仔</option><option>香港東涌</option><option>其他</option></select>
+        </div>
+        <input id="plNote" placeholder="備註（選填）">
+        <input id="plMap" placeholder="地圖搜尋關鍵字（選填，預設用地點名稱）">
+        <button class="primary" id="plSubmit" style="margin-top:2px">＋ 新增地點</button>
+        <button type="button" class="ghost" id="plCancel" hidden onclick="cancelPlaceEdit()">取消編輯</button>
+      </form>
+    </div>
   </section>
 
   <section id="tab-converter" class="panel">
@@ -171,6 +203,8 @@ let S;
 try{S=JSON.parse(localStorage.getItem(KEY))||null}catch(e){S=null}
 if(!S)S={done:{},visited:{},expenses:null,dwDate:"2027-02-04",rates:{mopToTwd:4.05,hkdToTwd:4.17,mopPerHkd:1.03,peg:false,label:"預設匯率"}};
 if(!S.expenses)S.expenses=DATA.expenses.map((e,i)=>({...e,id:"seed"+i}));
+if(!Array.isArray(S.customItin))S.customItin=[];
+if(!Array.isArray(S.customPlaces))S.customPlaces=[];
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -192,34 +226,76 @@ function switchTab(id){document.querySelectorAll(".panel").forEach(p=>p.classLis
 let selDay="2027-02-01";
 function renderDays(){$("days").innerHTML=DAYS.map(d=>`<button class="day ${d.date===selDay?"on":""}" onclick="selDay='${d.date}';renderDays();renderItin()"><b>${d.label}</b><span>${d.sub}</span></button>`).join("");
  $("theme").textContent=DAYS.find(d=>d.date===selDay).theme;
- $("hkBanner").hidden=selDay!=="2027-02-02"}
-function itinItems(){return DATA.itinerary.map((it,i)=>({...it,idx:i,date:it.isDancingWater?S.dwDate:it.date}))
- .filter(it=>it.date===selDay).sort((a,b)=>a.time.localeCompare(b.time))}
+ $("hkBanner").hidden=selDay!=="2027-02-02";if(!editingItin)$("itDate").value=selDay}
+function itinItems(){const base=DATA.itinerary.map((it,i)=>({...it,idx:i,date:it.isDancingWater?S.dwDate:it.date}));
+ const cust=S.customItin.map(it=>({...it,custom:true}));
+ return base.concat(cust).filter(it=>it.date===selDay).sort((a,b)=>a.time.localeCompare(b.time))}
 function renderItin(){const items=itinItems();
- $("itinList").innerHTML=items.length?items.map(it=>{const done=!!S.done[it.idx];
+ $("itinList").innerHTML=items.length?items.map(it=>{const key=it.custom?"c"+it.cid:it.idx;const done=!!S.done[key];
   const swap=it.isDancingWater?`<button class="swap" onclick="swapDW()">⇄ 改至 ${S.dwDate==="2027-02-04"?"2/3":"2/4"}</button>`:"";
+  const editBtns=it.custom?`<button class="editb" onclick="editItin('${it.cid}')">✏️ 編輯</button><button class="delb" onclick="delItin('${it.cid}')">刪除</button>`:"";
   return `<div class="card ${done?"done":""}"><div class="row">
-   <button class="check ${done?"done":""}" onclick="S.done[${it.idx}]=!S.done[${it.idx}];save();renderItin()" aria-label="完成">✓</button>
-   <div class="body"><div class="meta"><span class="tag time">${it.time}</span><span class="tag">${esc(it.category)}</span></div>
-   <h3>${esc(it.title)}</h3><p class="note">${esc(it.note)}</p>${mapActs(it.location,swap)}</div></div></div>`}).join("")
+   <button class="check ${done?"done":""}" onclick="S.done['${key}']=!S.done['${key}'];save();renderItin()" aria-label="完成">✓</button>
+   <div class="body"><div class="meta"><span class="tag time">${it.time}</span><span class="tag">${esc(it.category)}</span>${it.custom?'<span class="tag custom">自訂</span>':""}</div>
+   <h3>${esc(it.title)}</h3><p class="note">${esc(it.note)}</p>${mapActs(it.location||it.title,swap+editBtns)}</div></div></div>`}).join("")
  :`<div class="empty">這一天還沒有安排行程</div>`}
 function swapDW(){S.dwDate=S.dwDate==="2027-02-04"?"2027-02-03":"2027-02-04";save();selDay=S.dwDate;renderDays();renderItin();
  toast("《水舞間》已移至 "+S.dwDate.slice(5).replace("-","/"))}
+let editingItin=null;
+function addItin(ev){ev.preventDefault();
+ const data={date:$("itDate").value,time:$("itTime").value||"10:00",category:$("itCat").value,
+  title:$("itTitle").value.trim(),location:$("itLoc").value.trim(),note:$("itNote").value.trim()};
+ if(!data.title)return false;
+ if(editingItin){const it=S.customItin.find(x=>x.cid===editingItin);if(it)Object.assign(it,data);toast("行程已更新")}
+ else{S.customItin.push({...data,cid:"i"+Date.now()});toast("已新增行程")}
+ save();selDay=data.date;cancelItinEdit();renderDays();renderItin();return false}
+function editItin(cid){const it=S.customItin.find(x=>x.cid===cid);if(!it)return;editingItin=cid;
+ $("itDate").value=it.date;$("itTime").value=it.time;$("itCat").value=it.category;
+ $("itTitle").value=it.title;$("itLoc").value=it.location||"";$("itNote").value=it.note||"";
+ $("itFormTitle").textContent="✏️ 編輯行程";$("itSubmit").textContent="儲存修改";$("itCancel").hidden=false;
+ $("itFormTitle").scrollIntoView({behavior:"smooth",block:"center"});$("itTitle").focus()}
+function cancelItinEdit(){editingItin=null;$("itTitle").value="";$("itLoc").value="";$("itNote").value="";
+ $("itFormTitle").textContent="＋ 新增行程";$("itSubmit").textContent="＋ 新增行程";$("itCancel").hidden=true}
+function delItin(cid){const it=S.customItin.find(x=>x.cid===cid);if(!it)return;
+ if(!confirm("刪除行程「"+it.title+"」？"))return;
+ S.customItin=S.customItin.filter(x=>x.cid!==cid);delete S.done["c"+cid];save();
+ if(editingItin===cid)cancelItinEdit();renderItin();toast("已刪除行程")}
 
 /* places */
 let placeFilter="全部";
 const PF=["全部","景點","美食","澳門半島","路氹城","香港東涌"];
 function renderPlaceFilters(){$("placeFilters").innerHTML=PF.map(f=>`<button class="f ${f===placeFilter?"on":""}" onclick="placeFilter='${f}';renderPlaceFilters();renderPlaces()">${f}</button>`).join("")}
 function renderPlaces(){const q=($("placeSearch").value||"").trim().toLowerCase();
- const list=DATA.places.map((p,i)=>({...p,idx:i})).filter(p=>
+ const list=DATA.places.map((p,i)=>({...p,idx:i})).concat(S.customPlaces.map(p=>({...p,custom:true}))).filter(p=>
   (placeFilter==="全部"||p.type===placeFilter||p.area===placeFilter)&&
   (!q||p.name.toLowerCase().includes(q)||p.note.toLowerCase().includes(q)||p.area.includes(q)));
- $("placesList").innerHTML=list.length?list.map(p=>{const v=!!S.visited[p.idx];
+ $("placesList").innerHTML=list.length?list.map(p=>{const key=p.custom?"c"+p.cid:p.idx;const v=!!S.visited[key];
+  const editBtns=p.custom?`<button class="editb" onclick="editPlace('${p.cid}')">✏️ 編輯</button><button class="delb" onclick="delPlace('${p.cid}')">刪除</button>`:"";
   return `<div class="card ${v?"done":""}"><div class="row">
-   <button class="check ${v?"done":""}" style="border-radius:9px" onclick="S.visited[${p.idx}]=!S.visited[${p.idx}];save();renderPlaces()" aria-label="去過">✓</button>
-   <div class="body"><div class="meta"><span class="tag">${esc(p.type)}</span><span class="tag ${p.area==="香港東涌"?"hk":""}">${esc(p.area)}</span></div>
-   <h3>${esc(p.name)}</h3><p class="note">${esc(p.note)}</p>${mapActs(p.mapQuery)}</div></div></div>`}).join("")
+   <button class="check ${v?"done":""}" style="border-radius:9px" onclick="S.visited['${key}']=!S.visited['${key}'];save();renderPlaces()" aria-label="去過">✓</button>
+   <div class="body"><div class="meta"><span class="tag">${esc(p.type)}</span><span class="tag ${p.area==="香港東涌"?"hk":""}">${esc(p.area)}</span>${p.custom?'<span class="tag custom">自訂</span>':""}</div>
+   <h3>${esc(p.name)}</h3><p class="note">${esc(p.note)}</p>${mapActs(p.mapQuery||p.name,editBtns)}</div></div></div>`}).join("")
  :`<div class="empty">找不到符合的清單項目</div>`}
+
+let editingPlace=null;
+function addPlace(ev){ev.preventDefault();
+ const data={name:$("plName").value.trim(),type:$("plType").value,area:$("plArea").value,
+  note:$("plNote").value.trim(),mapQuery:$("plMap").value.trim()};
+ if(!data.name)return false;if(!data.mapQuery)data.mapQuery=data.name;
+ if(editingPlace){const p=S.customPlaces.find(x=>x.cid===editingPlace);if(p)Object.assign(p,data);toast("地點已更新")}
+ else{S.customPlaces.push({...data,cid:"p"+Date.now()});toast("已新增地點")}
+ save();cancelPlaceEdit();renderPlaces();return false}
+function editPlace(cid){const p=S.customPlaces.find(x=>x.cid===cid);if(!p)return;editingPlace=cid;
+ $("plName").value=p.name;$("plType").value=p.type;$("plArea").value=p.area;
+ $("plNote").value=p.note||"";$("plMap").value=p.mapQuery||"";
+ $("plFormTitle").textContent="✏️ 編輯地點";$("plSubmit").textContent="儲存修改";$("plCancel").hidden=false;
+ $("plFormTitle").scrollIntoView({behavior:"smooth",block:"center"});$("plName").focus()}
+function cancelPlaceEdit(){editingPlace=null;$("plName").value="";$("plNote").value="";$("plMap").value="";
+ $("plFormTitle").textContent="＋ 新增地點";$("plSubmit").textContent="＋ 新增地點";$("plCancel").hidden=true}
+function delPlace(cid){const p=S.customPlaces.find(x=>x.cid===cid);if(!p)return;
+ if(!confirm("刪除地點「"+p.name+"」？"))return;
+ S.customPlaces=S.customPlaces.filter(x=>x.cid!==cid);delete S.visited["c"+cid];save();
+ if(editingPlace===cid)cancelPlaceEdit();renderPlaces();toast("已刪除地點")}
 
 /* converter */
 let cur="MOP";
